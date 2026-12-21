@@ -48,6 +48,11 @@
 
     <!-- ຈັດການຂ່າວ -->
     <section id="appPanel" hidden>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" role="tab" data-tab="newsTab" aria-selected="true">📰 ຂ່າວ</button>
+        <button class="tab" role="tab" data-tab="videoTab" aria-selected="false">▶ ວິດີໂອສັ້ນ</button>
+      </nav>
+      <div id="newsTab">
       <div class="admin-head">
         <div>
           <h1>ຂ່າວທັງໝົດ</h1>
@@ -71,6 +76,27 @@
           <thead><tr><th>ຮູບ</th><th>ຫົວຂໍ້</th><th>ໝວດ</th><th>ສະຖານະ</th><th>ວັນທີ</th><th></th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
+      </div>
+      </div>
+
+      <!-- ວິດີໂອສັ້ນ -->
+      <div id="videoTab" hidden>
+        <div class="admin-head">
+          <div>
+            <h1>ວິດີໂອສັ້ນ</h1>
+            <p class="meta" id="vCountLine"></p>
+          </div>
+          <div class="admin-tools">
+            <button class="btn" id="vNewBtn">＋ ເພີ່ມວິດີໂອ</button>
+          </div>
+        </div>
+        <p class="warn" id="vSetup" hidden>ຍັງບໍ່ມີຕາຕະລາງ <code>videos</code>. ແລ່ນໄຟລ໌ <code>supabase/videos.sql</code> ໃນ SQL Editor ກ່ອນ.</p>
+        <div class="table-wrap">
+          <table class="news-table">
+            <thead><tr><th>ປົກ</th><th>ຊື່ວິດີໂອ</th><th>ແຫຼ່ງ</th><th>ສະຖານະ</th><th>ລຳດັບ</th><th></th></tr></thead>
+            <tbody id="vRows"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
@@ -113,6 +139,48 @@
     </div>
   </div>
 
+  <!-- ຟອມວິດີໂອ -->
+  <div class="modal" id="vEditModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box editor" role="dialog" aria-modal="true" aria-labelledby="vEditTitle">
+      <button class="modal__close" data-close aria-label="ປິດ">✕</button>
+      <form id="vEditForm" class="form">
+        <h2 id="vEditTitle">ເພີ່ມວິດີໂອ</h2>
+        <input type="hidden" id="v_id">
+        <label>ຊື່ວິດີໂອ * <input id="v_title" required minlength="2" maxlength="200"></label>
+        <label>ລິ້ງວິດີໂອ <small>(TikTok, Facebook, YouTube ຫຼື ລິ້ງໄຟລ໌ .mp4)</small>
+          <input id="v_url" placeholder="https://www.tiktok.com/@.../video/...">
+        </label>
+        <label class="file">ຫຼື ອັບໂຫຼດໄຟລ໌ MP4 <small>(ບໍ່ເກີນ 50 MB)</small> <input type="file" id="v_file" accept="video/mp4,video/webm,video/quicktime"></label>
+        <div class="form__row">
+          <label>ຮູບປົກ (URL) <input id="v_poster" placeholder="https://..."></label>
+          <label class="file">ຫຼື ອັບໂຫຼດຮູບປົກ <input type="file" id="v_posterFile" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <div class="form__row">
+          <label>ຄວາມຍາວ <input id="v_duration" placeholder="0:45" maxlength="8"></label>
+          <label>ໝວດ
+            <select id="v_category">
+              <option value="economy">ເສດຖະກິດ</option>
+              <option value="society">ສັງຄົມ</option>
+              <option value="tech">ໄອທີ</option>
+              <option value="travel">ຄົມມະນາຄົມ</option>
+            </select>
+          </label>
+        </div>
+        <div class="form__row">
+          <label>ລຳດັບ <small>(ນ້ອຍ = ສະແດງກ່ອນ)</small> <input id="v_sort" type="number" value="0" step="1"></label>
+          <label class="check"><input type="checkbox" id="v_published" checked> ເຜີຍແຜ່</label>
+        </div>
+        <p class="meta" id="vProgress" hidden>ກຳລັງອັບໂຫຼດ... ກະລຸນາຢ່າປິດໜ້ານີ້</p>
+        <div class="form__actions">
+          <button type="button" class="btn btn--outline" data-close>ຍົກເລີກ</button>
+          <button type="submit" class="btn" id="vSaveBtn">ບັນທຶກ</button>
+        </div>
+        <p class="form__msg" id="vEditMsg" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
   <!-- ຢືນຢັນການລຶບ -->
   <div class="modal" id="deleteModal" hidden>
     <div class="modal__backdrop" data-close></div>
@@ -133,5 +201,6 @@
   <script src="config.js"></script>
   <script src="db.js"></script>
   <script src="admin.js"></script>
+  <script src="admin-videos.js"></script>
 </body>
 </html>

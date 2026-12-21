@@ -13,7 +13,10 @@
 | `admin.html`, `admin.css`, `admin.js` | ໜ້າຈັດການຂ່າວ: ລັອກອິນ, ເພີ່ມ, ແກ້ໄຂ, ລຶບ, ອັບໂຫຼດຮູບ |
 | `config.js` | ໃສ່ URL ແລະ key ຂອງ Supabase |
 | `db.js` | ຕົວເຊື່ອມຕໍ່ Supabase ທີ່ສອງໜ້າໃຊ້ຮ່ວມກັນ |
-| `supabase/schema.sql` | SQL ສ້າງຕາຕະລາງ, ສິດ (RLS) ແລະ ບ່ອນເກັບຮູບ |
+| `supabase/schema.sql` | SQL ສ້າງຕາຕະລາງຂ່າວ, ສິດ (RLS) ແລະ ບ່ອນເກັບຮູບ |
+| `supabase/videos.sql` | SQL ສ້າງຕາຕະລາງວິດີໂອສັ້ນ ແລະ ບ່ອນເກັບໄຟລ໌ວິດີໂອ |
+| `admin-videos.js` | ແທັບຈັດການວິດີໂອສັ້ນໃນໜ້າແອດມິນ |
+| `videos/` | ວິດີໂອ Oh News 4 ໂຕທຳອິດ (MP4 720p) ແລະ ຮູບປົກ |
 | `img/` | ຮູບພາບ (ພາບ: ລາວໂພສ) |
 
 ຖ້າ `config.js` ຍັງປະວ່າງ ໜ້າເວັບຈະສະແດງຂ່າວຕົວຢ່າງແທນ.
@@ -31,6 +34,14 @@
 6. **ເອົາ key**: ກົດ **Connect** (ຫຼື Project Settings → API) → ສຳເນົາ **Project URL** ແລະ **anon / publishable key** → ໃສ່ໃນ `config.js`.
    ຫ້າມໃສ່ `service_role` ຫຼື secret key ໃນເວັບເດັດຂາດ.
 7. Push ຂຶ້ນ GitHub (ທັງ `main` ແລະ `gh-pages`) ແລ້ວເປີດ `admin.html` ເພື່ອລັອກອິນ ແລະ ເພີ່ມຂ່າວ.
+
+## ວິດີໂອສັ້ນ
+
+1. ແລ່ນ `supabase/videos.sql` ໃນ SQL Editor (ຄັ້ງດຽວ). ມັນຈະໃສ່ວິດີໂອ 4 ໂຕທຳອິດໃຫ້.
+2. ໜ້າແອດມິນ → ແທັບ **▶ ວິດີໂອສັ້ນ** → **＋ ເພີ່ມວິດີໂອ**. ໃສ່ໄດ້ 2 ແບບ:
+   - **ລິ້ງ** TikTok (`.../video/ເລກ`), Facebook (reel/video) ຫຼື YouTube Shorts: ຫຼິ້ນໃນເວັບຜ່ານ embed
+   - **ອັບໂຫຼດ MP4** ບໍ່ເກີນ 50 MB (ແນະນຳ 720×1280): ເກັບໃນ Supabase Storage
+3. ກົດວິດີໂອໃນໜ້າເວັບ ຈະເປີດໜ້າຕ່າງ 9:16 ພ້ອມປຸ່ມ ກ່ອນໜ້າ/ຕໍ່ໄປ.
 
 ## ຄວາມປອດໄພ
 

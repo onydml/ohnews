@@ -68,13 +68,14 @@ let NEWS = [
     mins: 880, views: 5200 },
 ];
 
-const REELS = [
-  { title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ", img: "img/route13-vangvieng-gate.jpg", len: "1:05", cat: "travel" },
-  { title: "ລະຫັດໄປສະນີລາວ ໃຊ້ແນວໃດ?", len: "0:58", cat: "economy" },
-  { title: "ແຜນທີ່ຂົນສົ່ງ ທົ່ວປະເທດ", len: "0:45", cat: "tech" },
-  { title: "ບຸນທາດຫຼວງ ແບບກະດາດຄໍລາດ", len: "1:12", cat: "society" },
-  { title: "AI ຕັດຕໍ່ວິດີໂອ ໃນ 60 ວິ", len: "1:00", cat: "tech" },
+// ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
+let REELS = [
+  { title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ", src: "videos/route13.mp4", poster: "videos/route13.jpg", len: "0:51", cat: "travel" },
+  { title: "ລະຫັດໄປສະນີລາວ 7,766 ລະຫັດ", src: "videos/laopost-postcode.mp4", poster: "videos/laopost-postcode.jpg", len: "0:41", cat: "society" },
+  { title: "Unitel Logistics ລົງທຶນ 600 ລ້ານ $", src: "videos/logistics-map.mp4", poster: "videos/logistics-map.jpg", len: "1:04", cat: "economy" },
+  { title: "ຮູ້ຫຼືບໍ່? ພະທາດຫຼວງ", src: "videos/thatluang.mp4", poster: "videos/thatluang.jpg", len: "0:13", cat: "society" },
 ];
+
 
 const RATES = [
   ["USD", "21,450", "21,620"], ["THB", "628", "635"], ["CNY", "2,950", "2,985"], ["EUR", "23,180", "23,420"],
@@ -167,13 +168,80 @@ function renderGrid() {
 }
 
 function renderReels() {
-  $("#reels").innerHTML = REELS.map((r) => `
-    <a class="reel" href="#" aria-label="${esc(r.title)}">
-      ${thumb({ ...r })}
+  $("#videos").hidden = !REELS.length;
+  $("#reels").innerHTML = REELS.map((r, i) => `
+    <a class="reel" href="#" data-reel="${i}" aria-label="ເບິ່ງວິດີໂອ ${esc(r.title)}">
+      ${thumb({ img: r.poster, title: r.title, cat: r.cat in CATS ? r.cat : "society" })}
       <span class="reel__brand">Oh News</span>
       <span class="reel__play">▶</span>
-      <div class="reel__info">${esc(r.title)}<small>⏱ ${r.len}</small></div>
+      <div class="reel__info">${esc(r.title)}${r.len ? `<small>⏱ ${esc(r.len)}</small>` : ""}</div>
     </a>`).join("");
+}
+
+/* ---------- ຫຼິ້ນວິດີໂອ ---------- */
+// ແປງລິ້ງເປັນ embed: MP4 ຫຼິ້ນໂດຍກົງ, TikTok / YouTube / Facebook ໃຊ້ iframe
+function embedFor(url) {
+  const u = String(url || "").trim();
+  if (!u) return null;
+  let m;
+  if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u) || /\/storage\/v1\/object\/public\//.test(u)) return { type: "video", src: u };
+  if ((m = u.match(/tiktok\.com\/.*\/video\/(\d+)/))) return { type: "iframe", src: `https://www.tiktok.com/embed/v2/${m[1]}` };
+  if ((m = u.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([\w-]{6,})/))) return { type: "iframe", src: `https://www.youtube.com/embed/${m[1]}?autoplay=1&playsinline=1` };
+  if (/(facebook\.com|fb\.watch)\//.test(u)) return { type: "iframe", src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&autoplay=true` };
+  if (/^https?:\/\//.test(u)) return { type: "link", src: u };
+  return { type: "video", src: u };
+}
+
+let vIndex = 0;
+let vLastFocus = null;
+function openVideo(i) {
+  if (!REELS.length) return;
+  vIndex = (i + REELS.length) % REELS.length;
+  const r = REELS[vIndex];
+  const e = embedFor(r.src);
+  const frame = $("#vFrame");
+  frame.replaceChildren();
+  const msg = (text) => {
+    const box = document.createElement("div");
+    box.className = "vbox__msg";
+    box.textContent = text;
+    return box;
+  };
+  if (!e) {
+    frame.append(msg("ວິດີໂອນີ້ຍັງບໍ່ມີລິ້ງ"));
+  } else if (e.type === "video") {
+    const v = document.createElement("video");
+    Object.assign(v, { src: e.src, controls: true, autoplay: true, playsInline: true, preload: "metadata" });
+    if (r.poster) v.poster = r.poster;
+    v.addEventListener("error", () => frame.replaceChildren(msg("ໂຫຼດວິດີໂອບໍ່ໄດ້ ກະລຸນາລອງໃໝ່")));
+    v.addEventListener("ended", () => { if (REELS.length > 1) openVideo(vIndex + 1); });
+    frame.append(v);
+  } else if (e.type === "iframe") {
+    const f = document.createElement("iframe");
+    Object.assign(f, { src: e.src, title: r.title, allowFullscreen: true });
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.append(f);
+  } else {
+    const box = msg("ວິດີໂອນີ້ເປີດໄດ້ໃນເວັບຕົ້ນທາງ");
+    const a = document.createElement("a");
+    Object.assign(a, { href: e.src, target: "_blank", rel: "noopener", className: "btn", textContent: "ເປີດວິດີໂອ ↗" });
+    box.append(a);
+    frame.append(box);
+  }
+  $("#vTitle").textContent = r.title;
+  $("#vPrev").hidden = $("#vNext").hidden = REELS.length < 2;
+  const m = $("#videoModal");
+  if (m.hidden) {
+    vLastFocus = document.activeElement;
+    m.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+}
+function closeVideo() {
+  $("#vFrame").replaceChildren(); // ຢຸດວິດີໂອ
+  $("#videoModal").hidden = true;
+  document.body.style.overflow = "";
+  vLastFocus?.focus();
 }
 
 function renderSidebar() {
@@ -303,7 +371,20 @@ function bindEvents() {
     catch { toast("ບໍ່ສາມາດສຳເນົາລິ້ງໄດ້"); }
   });
 
-  $$(".reel").forEach((r) => r.addEventListener("click", (e) => { e.preventDefault(); toast("▶ ເຊື່ອມລິ້ງວິດີໂອ Facebook/TikTok ໄດ້ທີ່ນີ້"); }));
+  // ວິດີໂອສັ້ນ
+  $("#reels").addEventListener("click", (e) => {
+    const r = e.target.closest("[data-reel]");
+    if (r) { e.preventDefault(); openVideo(Number(r.dataset.reel)); }
+  });
+  $("#videoModal").addEventListener("click", (e) => { if (e.target.closest("[data-vclose]")) closeVideo(); });
+  $("#vPrev").addEventListener("click", () => openVideo(vIndex - 1));
+  $("#vNext").addEventListener("click", () => openVideo(vIndex + 1));
+  document.addEventListener("keydown", (e) => {
+    if ($("#videoModal").hidden) return;
+    if (e.key === "Escape") closeVideo();
+    if (e.key === "ArrowRight") openVideo(vIndex + 1);
+    if (e.key === "ArrowLeft") openVideo(vIndex - 1);
+  });
 }
 
 function closeMenu() {
@@ -330,8 +411,19 @@ async function loadFromDB() {
   renderAll();
 }
 
+async function loadVideosFromDB() {
+  if (!window.OhDB?.ready) return;
+  const { data, error } = await OhDB.client
+    .from("videos").select("*").eq("published", true)
+    .order("sort_order", { ascending: true }).order("created_at", { ascending: false });
+  if (error || !data?.length) return; // ຍັງບໍ່ມີຕາຕະລາງ ຫຼື ບໍ່ມີວິດີໂອ: ໃຊ້ລາຍການໃນໄຟລ໌
+  REELS = data.map((v) => ({ title: v.title, src: v.video_url, poster: v.poster_url, len: v.duration, cat: v.category }));
+  renderReels();
+}
+
 renderDate();
 renderAll();
+loadVideosFromDB();
 renderReels();
 bindEvents();
 

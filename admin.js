@@ -42,6 +42,7 @@
     isAdmin = data === true;
     $("#notAdmin").hidden = isAdmin;
     $("#newBtn").disabled = !isAdmin;
+    document.dispatchEvent(new CustomEvent("ohadmin:ready", { detail: { isAdmin } }));
     await loadRows();
   }
 
@@ -187,7 +188,12 @@
     toast("🗑 ລຶບຂ່າວແລ້ວ");
     await loadRows();
   }
-  $("#confirmDelete").addEventListener("click", confirmDelete);
+  window.ohAdmin = { toast, setDeleteHandler: (fn) => (deleteHandler = fn) };
+  let deleteHandler = null;
+  $("#confirmDelete").addEventListener("click", () => {
+    if (deleteHandler) { const fn = deleteHandler; deleteHandler = null; fn(); }
+    else confirmDelete();
+  });
 
   // ---------- ປຸ່ມທົ່ວໄປ ----------
   $("#newBtn").addEventListener("click", () => openEditor(null));
@@ -197,6 +203,8 @@
     const del = e.target.closest("[data-del]");
     if (del) {
       deletingId = del.dataset.del;
+      deleteHandler = null;
+      $("#delTitle").textContent = "ລຶບຂ່າວນີ້ບໍ?";
       const r = rows.find((x) => String(x.id) === deletingId);
       $("#delText").textContent = r ? `“${r.title}”` : "";
       $("#deleteModal").hidden = false;
@@ -206,6 +214,16 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") document.querySelectorAll(".modal").forEach((m) => (m.hidden = true));
   });
+
+  // ແທັບ ຂ່າວ / ວິດີໂອ
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach((x) => {
+      const on = x === t;
+      x.classList.toggle("is-active", on);
+      x.setAttribute("aria-selected", on);
+      $("#" + x.dataset.tab).hidden = !on;
+    });
+  }));
 
   // ໂໝດມືດ ຕາມທີ່ເລືອກໄວ້ໃນໜ້າເວັບ
   try { const t = localStorage.getItem("ohnews-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
