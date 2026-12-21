@@ -5,6 +5,6 @@
    ຫ້າມໃສ່ service_role / secret key ໃນໄຟລ໌ນີ້ເດັດຂາດ.
    ຖ້າປະວ່າງໄວ້ ໜ້າເວັບຈະສະແດງຂ່າວຕົວຢ່າງແທນ. */
 window.OHNEWS_CONFIG = {
-  SUPABASE_URL: "",
+  SUPABASE_URL: "https://iarctoilvvpvbcrtrfac.supabase.co",
   SUPABASE_ANON_KEY: "",
 };
