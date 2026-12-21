@@ -6,5 +6,5 @@
    ຖ້າປະວ່າງໄວ້ ໜ້າເວັບຈະສະແດງຂ່າວຕົວຢ່າງແທນ. */
 window.OHNEWS_CONFIG = {
   SUPABASE_URL: "https://iarctoilvvpvbcrtrfac.supabase.co",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_ANON_KEY: "sb_publishable_35HRxRupE9tG-BE6mZHGJg_9AL7YsKT",
 };
