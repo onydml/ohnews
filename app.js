@@ -1,0 +1,317 @@
+/* OhNews ໂອນິວ — ສະຄຣິບໜ້າເວັບ
+   ຂໍ້ມູນຂ່າວລຸ່ມນີ້ເປັນ "ຂ່າວຕົວຢ່າງ" ສຳລັບສະແດງໂຄງໜ້າເວັບ.
+   ປ່ຽນເປັນຂ່າວແທ້ໄດ້ໃນ array NEWS (ຫຼືດຶງຈາກ API/JSON ໃນອະນາຄົດ). */
+
+const CATS = {
+  economy: { name: "ເສດຖະກິດ", icon: "📈" },
+  society: { name: "ສັງຄົມ", icon: "🏘️" },
+  tech:    { name: "ໄອທີ", icon: "💻" },
+  travel:  { name: "ຄົມມະນາຄົມ", icon: "🛣️" },
+};
+
+const NEWS = [
+  { id: 1, cat: "travel", featured: true, img: "img/route13-vangvieng-gate.jpg", credit: "ພາບ: ລາວໂພສ",
+    title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ ກຳລັງປັບປຸງ ຜູ້ໃຊ້ທາງຄວນວາງແຜນການເດີນທາງ",
+    excerpt: "ອັບເດດສະພາບເສັ້ນທາງ ຈຸດທີ່ມີຝຸ່ນ ແລະ ຄຳແນະນຳສຳລັບຜູ້ຂັບຂີ່ໃນຊ່ວງການກໍ່ສ້າງ.",
+    mins: 25, views: 18400 },
+  { id: 2, cat: "economy", featured: true,
+    title: "ລາວໂພສ ແນະນຳລະບົບລະຫັດໄປສະນີໃໝ່ ຊ່ວຍໃຫ້ການສົ່ງເຄື່ອງວ່ອງໄວຂຶ້ນ",
+    excerpt: "ລະຫັດໄປສະນີຊ່ວຍລະບຸທີ່ຢູ່ໄດ້ຊັດເຈນ ຮອງຮັບການຂະຫຍາຍຕົວຂອງອີຄອມເມີສ.",
+    mins: 60, views: 12900 },
+  { id: 3, cat: "tech", featured: true,
+    title: "ທຸລະກິດຂົນສົ່ງ ໃຊ້ແຜນທີ່ດິຈິຕອນ ຕິດຕາມພັດສະດຸແບບເວລາຈິງ",
+    excerpt: "ເຄືອຂ່າຍໂທລະຄົມ ແລະ ໂລຈິສຕິກ ຈັບມືກັນ ພັດທະນາບໍລິການສົ່ງເຄື່ອງທົ່ວປະເທດ.",
+    mins: 95, views: 9800 },
+  { id: 4, cat: "society", featured: true,
+    title: "ບຸນທາດຫຼວງ ປີນີ້ ຄຶກຄື້ນ ປະຊາຊົນ ແລະ ນັກທ່ອງທ່ຽວ ຫຼັ່ງໄຫຼມາຮ່ວມງານ",
+    excerpt: "ບັນຍາກາດງານບຸນ ການຈັດຕັ້ງການຈະລາຈອນ ແລະ ຮ້ານຄ້າຊຸມຊົນ.",
+    mins: 140, views: 21300 },
+  { id: 5, cat: "tech", img: null,
+    title: "AI ຊ່ວຍຕັດຕໍ່ວິດີໂອ: ທັກສະໃໝ່ທີ່ຜູ້ສ້າງເນື້ອຫາລາວຄວນຮູ້",
+    excerpt: "ເຄື່ອງມື AI ເຮັດໃຫ້ການສ້າງວິດີໂອສັ້ນໄວຂຶ້ນ ແຕ່ຍັງຕ້ອງການແນວຄິດ ແລະ ການເລົ່າເລື່ອງ.",
+    mins: 180, views: 15200 },
+  { id: 6, cat: "economy",
+    title: "ຮ້ານຄ້າອອນລາຍ ເຕີບໂຕຕໍ່ເນື່ອງ ຜູ້ປະກອບການນ້ອຍຫັນມາຂາຍຜ່ານ Facebook ແລະ TikTok",
+    excerpt: "ການຊຳລະເງິນຜ່ານ QR ແລະ ບໍລິການສົ່ງເຄື່ອງ ເປັນປັດໄຈສຳຄັນ.",
+    mins: 220, views: 11100 },
+  { id: 7, cat: "society", img: "img/route13-dusty-traffic.jpg", credit: "ພາບ: ລາວໂພສ",
+    title: "ຝຸ່ນຟຸ້ງລຽບທາງ ສົ່ງຜົນຕໍ່ສຸຂະພາບ ຊາວບ້ານຮຽກຮ້ອງໃຫ້ຫົດນ້ຳເປັນປະຈຳ",
+    excerpt: "ຮ້ານຄ້າ ແລະ ຄົວເຮືອນລຽບທາງ ແນະນຳວິທີປ້ອງກັນຕົນເອງ.",
+    mins: 260, views: 7400 },
+  { id: 8, cat: "tech",
+    title: "5 ວິທີປ້ອງກັນບັນຊີ Facebook ບໍ່ໃຫ້ຖືກແຮັກ",
+    excerpt: "ເປີດການຢືນຢັນສອງຂັ້ນ ລະວັງລິ້ງປອມ ແລະ ກວດສອບອຸປະກອນທີ່ເຂົ້າສູ່ລະບົບ.",
+    mins: 310, views: 25600 },
+  { id: 9, cat: "economy",
+    title: "ລາຄານ້ຳມັນ ແລະ ຄ່າຄອງຊີບ: ຄອບຄົວລາວປັບຕົວແນວໃດ",
+    excerpt: "ສະຫຼຸບແນວໂນ້ມລາຄາສິນຄ້າຈຳເປັນ ແລະ ເຄັດລັບວາງແຜນການເງິນໃນຄົວເຮືອນ.",
+    mins: 400, views: 13800 },
+  { id: 10, cat: "travel",
+    title: "ລົດໄຟລາວ–ຈີນ ເພີ່ມຖ້ຽວໂດຍສານ ຮອງຮັບລະດູທ່ອງທ່ຽວ",
+    excerpt: "ຄຳແນະນຳການຈອງປີ້ ແລະ ຊ່ວງເວລາທີ່ຄົນໜ້ອຍ.",
+    mins: 480, views: 16700 },
+  { id: 11, cat: "society",
+    title: "ໄວໜຸ່ມລາວ ສົນໃຈຮຽນທັກສະດິຈິຕອນ ເພື່ອເພີ່ມໂອກາດວຽກ",
+    excerpt: "ຫຼັກສູດສັ້ນດ້ານ AI ການຕະຫຼາດອອນລາຍ ແລະ ການຕັດຕໍ່ວິດີໂອ ໄດ້ຮັບຄວາມນິຍົມ.",
+    mins: 560, views: 8900 },
+  { id: 12, cat: "tech",
+    title: "ການຊຳລະເງິນຜ່ານ QR Code ແຜ່ຫຼາຍ ຈາກຕະຫຼາດສົດ ເຖິງຮ້ານກາເຟ",
+    excerpt: "ສະດວກ ປອດໄພ ແລະ ຊ່ວຍໃຫ້ຮ້ານຄ້ານ້ອຍຕິດຕາມລາຍຮັບໄດ້ງ່າຍຂຶ້ນ.",
+    mins: 650, views: 10400 },
+  { id: 13, cat: "economy",
+    title: "ການທ່ອງທ່ຽວຟື້ນຕົວ ສ້າງລາຍໄດ້ໃຫ້ທຸລະກິດທ້ອງຖິ່ນ",
+    excerpt: "ເຮືອນພັກ ຮ້ານອາຫານ ແລະ ບໍລິການລົດເຊົ່າ ມີລູກຄ້າເພີ່ມຂຶ້ນ.",
+    mins: 760, views: 6900 },
+  { id: 14, cat: "society",
+    title: "ໂຮງຮຽນໃນນະຄອນຫຼວງ ນຳໃຊ້ແທັບເລັດ ໃນການຮຽນການສອນ",
+    excerpt: "ຄູ ແລະ ນັກຮຽນ ປັບຕົວກັບການຮຽນແບບປະສົມ.",
+    mins: 880, views: 5200 },
+];
+
+const REELS = [
+  { title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ", img: "img/route13-vangvieng-gate.jpg", len: "1:05", cat: "travel" },
+  { title: "ລະຫັດໄປສະນີລາວ ໃຊ້ແນວໃດ?", len: "0:58", cat: "economy" },
+  { title: "ແຜນທີ່ຂົນສົ່ງ ທົ່ວປະເທດ", len: "0:45", cat: "tech" },
+  { title: "ບຸນທາດຫຼວງ ແບບກະດາດຄໍລາດ", len: "1:12", cat: "society" },
+  { title: "AI ຕັດຕໍ່ວິດີໂອ ໃນ 60 ວິ", len: "1:00", cat: "tech" },
+];
+
+const RATES = [
+  ["USD", "21,450", "21,620"], ["THB", "628", "635"], ["CNY", "2,950", "2,985"], ["EUR", "23,180", "23,420"],
+];
+
+/* ---------- ເຄື່ອງມື ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const DAYS = ["ວັນອາທິດ", "ວັນຈັນ", "ວັນອັງຄານ", "ວັນພຸດ", "ວັນພະຫັດ", "ວັນສຸກ", "ວັນເສົາ"];
+const MONTHS = ["ມັງກອນ", "ກຸມພາ", "ມີນາ", "ເມສາ", "ພຶດສະພາ", "ມິຖຸນາ", "ກໍລະກົດ", "ສິງຫາ", "ກັນຍາ", "ຕຸລາ", "ພະຈິກ", "ທັນວາ"];
+
+const timeAgo = (m) => m < 60 ? `${m} ນາທີກ່ອນ` : m < 1440 ? `${Math.floor(m / 60)} ຊົ່ວໂມງກ່ອນ` : `${Math.floor(m / 1440)} ມື້ກ່ອນ`;
+const fmtViews = (n) => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : `${n}`;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function thumb(item) {
+  if (item.img) return `<div class="thumb"><img src="${item.img}" alt="${esc(item.title)}" loading="lazy"></div>`;
+  return `<div class="thumb"><div class="art art--${item.cat}" aria-hidden="true">${CATS[item.cat].icon}</div></div>`;
+}
+
+/* ---------- ສ້າງເນື້ອຫາ ---------- */
+function renderDate() {
+  const d = new Date();
+  $("#today").textContent = `${DAYS[d.getDay()]} ທີ ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  $("#year").textContent = d.getFullYear();
+}
+
+function renderTicker() {
+  const items = NEWS.slice(0, 6).map((n) => `<a href="#" data-id="${n.id}">${esc(n.title)}</a>`).join("");
+  $("#ticker").innerHTML = items + items; // ຊ້ຳສອງເທື່ອ ເພື່ອໃຫ້ເລື່ອນຕໍ່ເນື່ອງ
+}
+
+function renderHero() {
+  const [main, ...side] = NEWS.filter((n) => n.featured);
+  const hm = $("#heroMain");
+  hm.dataset.id = main.id;
+  hm.innerHTML = `${thumb(main)}
+    <div class="hero__overlay">
+      <span class="badge">${CATS[main.cat].name}</span>
+      <h1>${esc(main.title)}</h1>
+      <p>${esc(main.excerpt)}</p>
+      <div class="meta">🕒 ${timeAgo(main.mins)} · 👁 ${fmtViews(main.views)}${main.credit ? ` · ${main.credit}` : ""}</div>
+    </div>`;
+  $("#heroSide").innerHTML = side.map((n) => `
+    <article class="side-item" data-id="${n.id}">
+      ${thumb(n)}
+      <div class="side-item__body">
+        <span class="badge badge--soft">${CATS[n.cat].name}</span>
+        <h3>${esc(n.title)}</h3>
+        <span class="meta">🕒 ${timeAgo(n.mins)}</span>
+      </div>
+    </article>`).join("");
+}
+
+const state = { cat: "all", query: "", shown: 6 };
+
+function filtered() {
+  const q = state.query.trim().toLowerCase();
+  return NEWS.filter((n) => !n.featured || state.cat !== "all" || q)
+    .filter((n) => state.cat === "all" || n.cat === state.cat)
+    .filter((n) => !q || (n.title + n.excerpt).toLowerCase().includes(q));
+}
+
+function renderGrid() {
+  const list = filtered();
+  const grid = $("#newsGrid");
+  grid.innerHTML = list.length
+    ? list.slice(0, state.shown).map((n, i) => `
+      <article class="card" data-id="${n.id}" style="animation-delay:${(i % 6) * 60}ms">
+        ${thumb(n)}
+        <div class="card__body">
+          <span><span class="badge badge--soft">${CATS[n.cat].name}</span></span>
+          <h3>${esc(n.title)}</h3>
+          <p>${esc(n.excerpt)}</p>
+          <span class="meta">🕒 ${timeAgo(n.mins)} · 👁 ${fmtViews(n.views)}</span>
+        </div>
+      </article>`).join("")
+    : `<div class="empty">ບໍ່ພົບຂ່າວທີ່ກົງກັບການຄົ້ນຫາ 😔</div>`;
+  $("#loadMore").hidden = list.length <= state.shown;
+
+  const note = $("#searchNote");
+  note.hidden = !state.query;
+  note.textContent = state.query ? `ຜົນການຄົ້ນຫາ “${state.query}”: ພົບ ${list.length} ຂ່າວ` : "";
+}
+
+function renderReels() {
+  $("#reels").innerHTML = REELS.map((r) => `
+    <a class="reel" href="#" aria-label="${esc(r.title)}">
+      ${thumb({ ...r })}
+      <span class="reel__brand">Oh News</span>
+      <span class="reel__play">▶</span>
+      <div class="reel__info">${esc(r.title)}<small>⏱ ${r.len}</small></div>
+    </a>`).join("");
+}
+
+function renderSidebar() {
+  $("#popular").innerHTML = [...NEWS].sort((a, b) => b.views - a.views).slice(0, 5)
+    .map((n) => `<li data-id="${n.id}"><span>${esc(n.title)}</span></li>`).join("");
+  $("#rates").innerHTML = RATES.map(([c, b, s]) => `<tr><td>${c}</td><td>${b}</td><td>${s}</td></tr>`).join("");
+}
+
+/* ---------- ໜ້າຕ່າງອ່ານຂ່າວ ---------- */
+let lastFocus = null;
+function openArticle(id) {
+  const n = NEWS.find((x) => x.id === Number(id));
+  if (!n) return;
+  lastFocus = document.activeElement;
+  $("#modalImg").innerHTML = thumb(n);
+  $("#modalCat").textContent = CATS[n.cat].name;
+  $("#modalTitle").textContent = n.title;
+  $("#modalMeta").textContent = `ໂດຍ ກອງບັນນາທິການ OhNews · ${timeAgo(n.mins)} · ອ່ານ ${fmtViews(n.views)} ຄັ້ງ${n.credit ? " · " + n.credit : ""}`;
+  $("#modalText").innerHTML = `
+    <p><strong>${esc(n.excerpt)}</strong></p>
+    <p>ນີ້ແມ່ນເນື້ອຫາຕົວຢ່າງ ສຳລັບສະແດງໂຄງສ້າງໜ້າອ່ານຂ່າວຂອງ OhNews. ເມື່ອນຳໃຊ້ແທ້ ໃຫ້ໃສ່ເນື້ອຂ່າວເຕັມ ແຫຼ່ງຂ່າວ ແລະ ຮູບພາບທີ່ກ່ຽວຂ້ອງ.</p>
+    <p>ແຕ່ລະຂ່າວສາມາດແນບວິດີໂອສັ້ນແນວຕັ້ງ 9:16 ຈາກ Facebook ຫຼື TikTok ຂອງ Oh News ເພື່ອໃຫ້ຜູ້ອ່ານເບິ່ງສະຫຼຸບໄດ້ພາຍໃນ 1 ນາທີ.</p>`;
+  const m = $("#modal");
+  m.hidden = false;
+  document.body.style.overflow = "hidden";
+  history.replaceState(null, "", `#news-${n.id}`);
+  $(".modal__close").focus();
+}
+function closeArticle() {
+  $("#modal").hidden = true;
+  document.body.style.overflow = "";
+  history.replaceState(null, "", location.pathname);
+  lastFocus?.focus();
+}
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("is-show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("is-show"), 2200);
+}
+
+/* ---------- ເຫດການ ---------- */
+function setCategory(cat) {
+  state.cat = cat;
+  state.shown = 6;
+  $$(".chip").forEach((c) => c.classList.toggle("is-active", c.dataset.cat === cat));
+  $$(".nav__link[data-cat]").forEach((c) => c.classList.toggle("is-active", c.dataset.cat === cat));
+  renderGrid();
+}
+
+function bindEvents() {
+  // ເປີດຂ່າວ ເມື່ອກົດການ໌ດໃດໜຶ່ງ
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-id]");
+    if (el) { e.preventDefault(); openArticle(el.dataset.id); }
+    if (e.target.closest("[data-close]")) closeArticle();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("#modal").hidden) closeArticle();
+  });
+
+  $("#chips").addEventListener("click", (e) => {
+    const c = e.target.closest(".chip");
+    if (c) setCategory(c.dataset.cat);
+  });
+  $$(".nav__link[data-cat]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    setCategory(a.dataset.cat);
+    closeMenu();
+    if (a.dataset.cat !== "all") $("#latestTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
+  $("#loadMore").addEventListener("click", () => { state.shown += 6; renderGrid(); });
+
+  const input = $("#searchInput");
+  let tmr;
+  input.addEventListener("input", () => {
+    clearTimeout(tmr);
+    tmr = setTimeout(() => { state.query = input.value; state.shown = 6; renderGrid(); }, 200);
+  });
+  $("#searchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    state.query = input.value; renderGrid();
+    $("#latestTitle").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // ເມນູມືຖື
+  const burger = $("#burger");
+  burger.addEventListener("click", () => {
+    const open = !burger.classList.contains("is-open");
+    burger.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", open);
+    $("#nav").classList.toggle("is-open", open);
+    $(".header").classList.toggle("search-open", open);
+  });
+
+  // ໂໝດມືດ
+  const saved = localStorage.getItem("ohnews-theme");
+  if (saved) document.documentElement.dataset.theme = saved;
+  const tbtn = $("#themeToggle");
+  const syncIcon = () => (tbtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙");
+  syncIcon();
+  tbtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("ohnews-theme", next);
+    syncIcon();
+  });
+
+  // ປຸ່ມກັບຂຶ້ນເທິງ
+  const top = $("#toTop");
+  addEventListener("scroll", () => top.classList.toggle("is-show", scrollY > 600), { passive: true });
+  top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+  $("#newsletter").addEventListener("submit", (e) => {
+    e.preventDefault();
+    e.target.reset();
+    toast("✅ ຂອບໃຈ! ທ່ານຈະໄດ້ຮັບຂ່າວທຸກເຊົ້າ");
+  });
+
+  $("#copyLink").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href); toast("📋 ສຳເນົາລິ້ງແລ້ວ"); }
+    catch { toast("ບໍ່ສາມາດສຳເນົາລິ້ງໄດ້"); }
+  });
+
+  $$(".reel").forEach((r) => r.addEventListener("click", (e) => { e.preventDefault(); toast("▶ ເຊື່ອມລິ້ງວິດີໂອ Facebook/TikTok ໄດ້ທີ່ນີ້"); }));
+}
+
+function closeMenu() {
+  $("#burger").classList.remove("is-open");
+  $("#nav").classList.remove("is-open");
+  $(".header").classList.remove("search-open");
+}
+
+/* ---------- ເລີ່ມ ---------- */
+renderDate();
+renderTicker();
+renderHero();
+renderGrid();
+renderReels();
+renderSidebar();
+bindEvents();
+
+const m = location.hash.match(/^#news-(\d+)$/);
+if (m) openArticle(m[1]);

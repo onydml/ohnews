@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OhNews ໂອນິວ | ຂ່າວເສດຖະກິດ ສັງຄົມ ແລະ ໄອທີ</title>
+  <meta name="description" content="OhNews ໂອນິວ ສະເໜີຂ່າວເສດຖະກິດ ສັງຄົມ ແລະ ເຕັກໂນໂລຊີ ເປັນພາສາລາວ ສັ້ນ ກະທັດຮັດ ເຂົ້າໃຈງ່າຍ">
+  <meta name="theme-color" content="#c8102e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ແຖບເທິງ -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span id="today" class="topbar__date"></span>
+      <div class="topbar__right">
+        <span class="topbar__weather">☀️ ວຽງຈັນ 27°C</span>
+        <a href="#" aria-label="Facebook" class="soc">f</a>
+        <a href="#" aria-label="TikTok" class="soc">♪</a>
+        <a href="#" aria-label="YouTube" class="soc">▶</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="ປ່ຽນໂໝດມືດ/ແຈ້ງ">🌙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ສ່ວນຫົວ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="OhNews ໜ້າຫຼັກ">
+        <span class="logo__mark">Oh</span><span class="logo__text">News</span>
+        <span class="logo__lao">ໂອນິວ</span>
+      </a>
+      <form class="search" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="ຄົ້ນຫາຂ່າວ..." aria-label="ຄົ້ນຫາຂ່າວ">
+        <button type="submit" aria-label="ຄົ້ນຫາ">🔍</button>
+      </form>
+      <button class="burger" id="burger" aria-label="ເມນູ" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="container nav__inner">
+        <a href="#" class="nav__link is-active" data-cat="all">ໜ້າຫຼັກ</a>
+        <a href="#" class="nav__link" data-cat="economy">ເສດຖະກິດ</a>
+        <a href="#" class="nav__link" data-cat="society">ສັງຄົມ</a>
+        <a href="#" class="nav__link" data-cat="tech">ໄອທີ</a>
+        <a href="#" class="nav__link" data-cat="travel">ຄົມມະນາຄົມ</a>
+        <a href="#videos" class="nav__link nav__link--video">▶ ວິດີໂອສັ້ນ</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ຂ່າວດ່ວນ -->
+  <div class="breaking">
+    <div class="container breaking__inner">
+      <span class="breaking__label"><i class="dot"></i>ຂ່າວດ່ວນ</span>
+      <div class="breaking__track"><div class="breaking__items" id="ticker"></div></div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ຂ່າວເດັ່ນ -->
+    <section class="hero" aria-label="ຂ່າວເດັ່ນ">
+      <article class="hero__main" id="heroMain"></article>
+      <div class="hero__side" id="heroSide"></div>
+    </section>
+
+    <div class="layout">
+      <div class="layout__main">
+
+        <!-- ຂ່າວລ່າສຸດ -->
+        <section class="block" aria-labelledby="latestTitle">
+          <div class="block__head">
+            <h2 id="latestTitle" class="block__title">ຂ່າວລ່າສຸດ</h2>
+            <div class="chips" id="chips">
+              <button class="chip is-active" data-cat="all">ທັງໝົດ</button>
+              <button class="chip" data-cat="economy">ເສດຖະກິດ</button>
+              <button class="chip" data-cat="society">ສັງຄົມ</button>
+              <button class="chip" data-cat="tech">ໄອທີ</button>
+              <button class="chip" data-cat="travel">ຄົມມະນາຄົມ</button>
+            </div>
+          </div>
+          <p class="search-note" id="searchNote" hidden></p>
+          <div class="grid" id="newsGrid"></div>
+          <div class="center"><button class="btn btn--outline" id="loadMore">ເບິ່ງຂ່າວເພີ່ມ</button></div>
+        </section>
+
+        <!-- ວິດີໂອສັ້ນ -->
+        <section class="block block--dark" id="videos" aria-labelledby="videoTitle">
+          <div class="block__head">
+            <h2 id="videoTitle" class="block__title block__title--light">ວິດີໂອສັ້ນ Oh News</h2>
+            <a href="#" class="more">ເບິ່ງທັງໝົດ →</a>
+          </div>
+          <div class="reels" id="reels"></div>
+        </section>
+      </div>
+
+      <!-- ແຖບຂ້າງ -->
+      <aside class="layout__side">
+        <section class="widget">
+          <h3 class="widget__title">ອ່ານຫຼາຍທີ່ສຸດ</h3>
+          <ol class="popular" id="popular"></ol>
+        </section>
+
+        <section class="widget">
+          <h3 class="widget__title">ອັດຕາແລກປ່ຽນ <small>(ຕົວຢ່າງ)</small></h3>
+          <table class="rates">
+            <thead><tr><th>ສະກຸນ</th><th>ຊື້</th><th>ຂາຍ</th></tr></thead>
+            <tbody id="rates"></tbody>
+          </table>
+          <p class="widget__note">* ຕົວເລກສົມມຸດ ສຳລັບສະແດງໂຄງໜ້າເວັບ</p>
+        </section>
+
+        <section class="widget widget--red">
+          <h3 class="widget__title widget__title--light">ຮັບຂ່າວທຸກເຊົ້າ</h3>
+          <p>ສະຫຼຸບຂ່າວສຳຄັນ 5 ນາທີ ສົ່ງເຖິງອີເມວຂອງທ່ານ</p>
+          <form id="newsletter" class="newsletter">
+            <input type="email" placeholder="ອີເມວຂອງທ່ານ" required aria-label="ອີເມວ">
+            <button class="btn btn--white" type="submit">ສະໝັກ</button>
+          </form>
+        </section>
+
+        <section class="widget">
+          <h3 class="widget__title">ແທັກຍອດນິຍົມ</h3>
+          <div class="tags">
+            <a href="#">#ເສດຖະກິດລາວ</a><a href="#">#AI</a><a href="#">#ທາງ13</a>
+            <a href="#">#ລາວໂພສ</a><a href="#">#ດິຈິຕອນ</a><a href="#">#ທ່ອງທ່ຽວ</a><a href="#">#ວຽງຈັນ</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ສ່ວນທ້າຍ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#" class="logo logo--footer"><span class="logo__mark">Oh</span><span class="logo__text">News</span></a>
+        <p>ຂ່າວເສດຖະກິດ ສັງຄົມ ແລະ ໄອທີ ເປັນພາສາລາວ ສັ້ນ ກະທັດຮັດ ເຂົ້າໃຈງ່າຍ ສຳລັບຄົນຍຸກດິຈິຕອນ.</p>
+      </div>
+      <div>
+        <h4>ໝວດຂ່າວ</h4>
+        <ul><li><a href="#">ເສດຖະກິດ</a></li><li><a href="#">ສັງຄົມ</a></li><li><a href="#">ໄອທີ</a></li><li><a href="#">ຄົມມະນາຄົມ</a></li></ul>
+      </div>
+      <div>
+        <h4>ກ່ຽວກັບເຮົາ</h4>
+        <ul><li><a href="#">ກ່ຽວກັບ OhNews</a></li><li><a href="#">ຕິດຕໍ່ໂຄສະນາ</a></li><li><a href="#">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</a></li></ul>
+      </div>
+      <div>
+        <h4>ຕິດຕາມພວກເຮົາ</h4>
+        <div class="footer__soc"><a href="#">Facebook</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">© <span id="year"></span> OhNews ໂອນິວ · ສະຫງວນລິຂະສິດ</div>
+  </footer>
+
+  <!-- ໜ້າຕ່າງອ່ານຂ່າວ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close aria-label="ປິດ">✕</button>
+      <div class="modal__img" id="modalImg"></div>
+      <div class="modal__body">
+        <span class="badge" id="modalCat"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="meta" id="modalMeta"></p>
+        <div id="modalText"></div>
+        <div class="share">
+          <span>ແບ່ງປັນ:</span>
+          <button class="btn btn--sm" id="copyLink">ສຳເນົາລິ້ງ</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="ກັບຂຶ້ນເທິງ">↑</button>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
