@@ -1,6 +1,6 @@
 /* OhNews ໂອນິວ — ສະຄຣິບໜ້າເວັບ
-   ຂໍ້ມູນຂ່າວລຸ່ມນີ້ເປັນ "ຂ່າວຕົວຢ່າງ" ສຳລັບສະແດງໂຄງໜ້າເວັບ.
-   ປ່ຽນເປັນຂ່າວແທ້ໄດ້ໃນ array NEWS (ຫຼືດຶງຈາກ API/JSON ໃນອະນາຄົດ). */
+   ຖ້າຕັ້ງຄ່າ Supabase ໃນ config.js ແລ້ວ ຂ່າວຈະດຶງຈາກຖານຂໍ້ມູນ.
+   ຖ້າບໍ່ດັ່ງນັ້ນ ຈະໃຊ້ "ຂ່າວຕົວຢ່າງ" ໃນ array NEWS ລຸ່ມນີ້. */
 
 const CATS = {
   economy: { name: "ເສດຖະກິດ", icon: "📈" },
@@ -9,7 +9,7 @@ const CATS = {
   travel:  { name: "ຄົມມະນາຄົມ", icon: "🛣️" },
 };
 
-const NEWS = [
+let NEWS = [
   { id: 1, cat: "travel", featured: true, img: "img/route13-vangvieng-gate.jpg", credit: "ພາບ: ລາວໂພສ",
     title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ ກຳລັງປັບປຸງ ຜູ້ໃຊ້ທາງຄວນວາງແຜນການເດີນທາງ",
     excerpt: "ອັບເດດສະພາບເສັ້ນທາງ ຈຸດທີ່ມີຝຸ່ນ ແລະ ຄຳແນະນຳສຳລັບຜູ້ຂັບຂີ່ໃນຊ່ວງການກໍ່ສ້າງ.",
@@ -91,7 +91,7 @@ const fmtViews = (n) => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : `${n}`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function thumb(item) {
-  if (item.img) return `<div class="thumb"><img src="${item.img}" alt="${esc(item.title)}" loading="lazy"></div>`;
+  if (item.img) return `<div class="thumb"><img src="${esc(item.img)}" alt="${esc(item.title)}" loading="lazy"></div>`;
   return `<div class="thumb"><div class="art art--${item.cat}" aria-hidden="true">${CATS[item.cat].icon}</div></div>`;
 }
 
@@ -107,8 +107,14 @@ function renderTicker() {
   $("#ticker").innerHTML = items + items; // ຊ້ຳສອງເທື່ອ ເພື່ອໃຫ້ເລື່ອນຕໍ່ເນື່ອງ
 }
 
+let heroIds = new Set();
 function renderHero() {
-  const [main, ...side] = NEWS.filter((n) => n.featured);
+  let picks = NEWS.filter((n) => n.featured).slice(0, 4);
+  if (!picks.length) picks = NEWS.slice(0, Math.min(4, NEWS.length));
+  heroIds = new Set(picks.map((n) => n.id));
+  const [main, ...side] = picks;
+  $(".hero").hidden = !main;
+  if (!main) return;
   const hm = $("#heroMain");
   hm.dataset.id = main.id;
   hm.innerHTML = `${thumb(main)}
@@ -116,7 +122,7 @@ function renderHero() {
       <span class="badge">${CATS[main.cat].name}</span>
       <h1>${esc(main.title)}</h1>
       <p>${esc(main.excerpt)}</p>
-      <div class="meta">🕒 ${timeAgo(main.mins)} · 👁 ${fmtViews(main.views)}${main.credit ? ` · ${main.credit}` : ""}</div>
+      <div class="meta">🕒 ${timeAgo(main.mins)} · 👁 ${fmtViews(main.views)}${main.credit ? ` · ${esc(main.credit)}` : ""}</div>
     </div>`;
   $("#heroSide").innerHTML = side.map((n) => `
     <article class="side-item" data-id="${n.id}">
@@ -133,7 +139,7 @@ const state = { cat: "all", query: "", shown: 6 };
 
 function filtered() {
   const q = state.query.trim().toLowerCase();
-  return NEWS.filter((n) => !n.featured || state.cat !== "all" || q)
+  return NEWS.filter((n) => !heroIds.has(n.id) || state.cat !== "all" || q)
     .filter((n) => state.cat === "all" || n.cat === state.cat)
     .filter((n) => !q || (n.title + n.excerpt).toLowerCase().includes(q));
 }
@@ -152,7 +158,7 @@ function renderGrid() {
           <span class="meta">🕒 ${timeAgo(n.mins)} · 👁 ${fmtViews(n.views)}</span>
         </div>
       </article>`).join("")
-    : `<div class="empty">ບໍ່ພົບຂ່າວທີ່ກົງກັບການຄົ້ນຫາ 😔</div>`;
+    : `<div class="empty">${state.query ? "ບໍ່ພົບຂ່າວທີ່ກົງກັບການຄົ້ນຫາ" : "ຍັງບໍ່ມີຂ່າວເພີ່ມເຕີມໃນໝວດນີ້"}</div>`;
   $("#loadMore").hidden = list.length <= state.shown;
 
   const note = $("#searchNote");
@@ -186,10 +192,12 @@ function openArticle(id) {
   $("#modalCat").textContent = CATS[n.cat].name;
   $("#modalTitle").textContent = n.title;
   $("#modalMeta").textContent = `ໂດຍ ກອງບັນນາທິການ OhNews · ${timeAgo(n.mins)} · ອ່ານ ${fmtViews(n.views)} ຄັ້ງ${n.credit ? " · " + n.credit : ""}`;
-  $("#modalText").innerHTML = `
-    <p><strong>${esc(n.excerpt)}</strong></p>
+  const paras = (n.content || "").split(/\n+/).map((t) => t.trim()).filter(Boolean);
+  $("#modalText").innerHTML = `<p><strong>${esc(n.excerpt)}</strong></p>` + (paras.length
+    ? paras.map((t) => `<p>${esc(t)}</p>`).join("")
+    : `
     <p>ນີ້ແມ່ນເນື້ອຫາຕົວຢ່າງ ສຳລັບສະແດງໂຄງສ້າງໜ້າອ່ານຂ່າວຂອງ OhNews. ເມື່ອນຳໃຊ້ແທ້ ໃຫ້ໃສ່ເນື້ອຂ່າວເຕັມ ແຫຼ່ງຂ່າວ ແລະ ຮູບພາບທີ່ກ່ຽວຂ້ອງ.</p>
-    <p>ແຕ່ລະຂ່າວສາມາດແນບວິດີໂອສັ້ນແນວຕັ້ງ 9:16 ຈາກ Facebook ຫຼື TikTok ຂອງ Oh News ເພື່ອໃຫ້ຜູ້ອ່ານເບິ່ງສະຫຼຸບໄດ້ພາຍໃນ 1 ນາທີ.</p>`;
+    <p>ແຕ່ລະຂ່າວສາມາດແນບວິດີໂອສັ້ນແນວຕັ້ງ 9:16 ຈາກ Facebook ຫຼື TikTok ຂອງ Oh News ເພື່ອໃຫ້ຜູ້ອ່ານເບິ່ງສະຫຼຸບໄດ້ພາຍໃນ 1 ນາທີ.</p>`);
   const m = $("#modal");
   m.hidden = false;
   document.body.style.overflow = "hidden";
@@ -305,13 +313,29 @@ function closeMenu() {
 }
 
 /* ---------- ເລີ່ມ ---------- */
+function renderAll() {
+  renderTicker();
+  renderHero();
+  renderGrid();
+  renderSidebar();
+}
+
+async function loadFromDB() {
+  if (!window.OhDB?.ready) return;
+  const { data, error } = await OhDB.client
+    .from("news").select("*").eq("published", true)
+    .order("created_at", { ascending: false }).limit(100);
+  if (error) { console.error("OhNews: ໂຫຼດຂ່າວບໍ່ສຳເລັດ", error); toast("⚠️ ໂຫຼດຂ່າວຈາກຖານຂໍ້ມູນບໍ່ໄດ້ ສະແດງຂ່າວຕົວຢ່າງແທນ"); return; }
+  NEWS = data.map(OhDB.toItem);
+  renderAll();
+}
+
 renderDate();
-renderTicker();
-renderHero();
-renderGrid();
+renderAll();
 renderReels();
-renderSidebar();
 bindEvents();
 
-const m = location.hash.match(/^#news-(\d+)$/);
-if (m) openArticle(m[1]);
+loadFromDB().finally(() => {
+  const m = location.hash.match(/^#news-(\d+)$/);
+  if (m) openArticle(m[1]);
+});

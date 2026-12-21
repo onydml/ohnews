@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ຈັດການຂ່າວ | OhNews ໂອນິວ</title>
+  <meta name="theme-color" content="#c8102e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="ກັບໜ້າເວັບ OhNews">
+        <span class="logo__mark">Oh</span><span class="logo__text">News</span>
+        <span class="logo__lao">ຈັດການຂ່າວ</span>
+      </a>
+      <div class="admin-user" id="userBox" hidden>
+        <span id="userEmail"></span>
+        <button class="btn btn--white btn--sm" id="logoutBtn">ອອກຈາກລະບົບ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+
+    <!-- ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ -->
+    <section class="panel" id="setupPanel" hidden>
+      <h1>ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່ຖານຂໍ້ມູນ</h1>
+      <p>ກະລຸນາໃສ່ <b>SUPABASE_URL</b> ແລະ <b>SUPABASE_ANON_KEY</b> ໃນໄຟລ໌ <code>config.js</code> ກ່ອນ. ເບິ່ງຂັ້ນຕອນໃນ <code>README.md</code>.</p>
+    </section>
+
+    <!-- ລັອກອິນ -->
+    <section class="panel panel--narrow" id="loginPanel" hidden>
+      <h1>ເຂົ້າສູ່ລະບົບແອດມິນ</h1>
+      <form id="loginForm" class="form">
+        <label>ອີເມວ <input type="email" id="loginEmail" autocomplete="username" required></label>
+        <label>ລະຫັດຜ່ານ <input type="password" id="loginPass" autocomplete="current-password" required></label>
+        <button class="btn" type="submit" id="loginBtn">ເຂົ້າສູ່ລະບົບ</button>
+        <p class="form__msg" id="loginMsg" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- ຈັດການຂ່າວ -->
+    <section id="appPanel" hidden>
+      <div class="admin-head">
+        <div>
+          <h1>ຂ່າວທັງໝົດ</h1>
+          <p class="meta" id="countLine"></p>
+        </div>
+        <div class="admin-tools">
+          <input type="search" id="filterInput" placeholder="ຄົ້ນຫາຫົວຂໍ້..." aria-label="ຄົ້ນຫາຫົວຂໍ້">
+          <select id="filterCat" aria-label="ກັ່ນຕອງໝວດ">
+            <option value="">ທຸກໝວດ</option>
+            <option value="economy">ເສດຖະກິດ</option>
+            <option value="society">ສັງຄົມ</option>
+            <option value="tech">ໄອທີ</option>
+            <option value="travel">ຄົມມະນາຄົມ</option>
+          </select>
+          <button class="btn" id="newBtn">＋ ເພີ່ມຂ່າວ</button>
+        </div>
+      </div>
+      <p class="warn" id="notAdmin" hidden>ບັນຊີນີ້ຍັງບໍ່ຢູ່ໃນລາຍຊື່ແອດມິນ ຈຶ່ງເພີ່ມ/ແກ້ໄຂ/ລຶບບໍ່ໄດ້. ເພີ່ມອີເມວໃນຕາຕະລາງ <code>admins</code> ກ່ອນ.</p>
+      <div class="table-wrap">
+        <table class="news-table">
+          <thead><tr><th>ຮູບ</th><th>ຫົວຂໍ້</th><th>ໝວດ</th><th>ສະຖານະ</th><th>ວັນທີ</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ຟອມເພີ່ມ/ແກ້ໄຂ -->
+  <div class="modal" id="editModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box editor" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <button class="modal__close" data-close aria-label="ປິດ">✕</button>
+      <form id="editForm" class="form">
+        <h2 id="editTitle">ເພີ່ມຂ່າວ</h2>
+        <input type="hidden" id="f_id">
+        <label>ຫົວຂໍ້ຂ່າວ * <input id="f_title" required minlength="3" maxlength="300"></label>
+        <label>ສະຫຼຸບສັ້ນ <textarea id="f_excerpt" rows="2" maxlength="500"></textarea></label>
+        <label>ເນື້ອຫາ <small>(ຂຶ້ນແຖວໃໝ່ = ຫຍໍ້ໜ້າໃໝ່)</small> <textarea id="f_content" rows="8"></textarea></label>
+        <div class="form__row">
+          <label>ໝວດ
+            <select id="f_category">
+              <option value="economy">ເສດຖະກິດ</option>
+              <option value="society">ສັງຄົມ</option>
+              <option value="tech">ໄອທີ</option>
+              <option value="travel">ຄົມມະນາຄົມ</option>
+            </select>
+          </label>
+          <label>ເຄຣດິດຮູບ <input id="f_credit" placeholder="ພາບ: ..."></label>
+        </div>
+        <label>ລິ້ງຮູບ (URL) <input id="f_image" type="url" placeholder="https://..."></label>
+        <label class="file">ຫຼື ອັບໂຫຼດຮູບໃໝ່ <input type="file" id="f_file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="preview" id="imgPreview" hidden><img alt="ຕົວຢ່າງຮູບ"></div>
+        <div class="form__row form__checks">
+          <label class="check"><input type="checkbox" id="f_published" checked> ເຜີຍແຜ່</label>
+          <label class="check"><input type="checkbox" id="f_featured"> ຂ່າວເດັ່ນ (ໜ້າຫຼັກ)</label>
+        </div>
+        <div class="form__actions">
+          <button type="button" class="btn btn--outline" data-close>ຍົກເລີກ</button>
+          <button type="submit" class="btn" id="saveBtn">ບັນທຶກ</button>
+        </div>
+        <p class="form__msg" id="editMsg" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ຢືນຢັນການລຶບ -->
+  <div class="modal" id="deleteModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box confirm" role="alertdialog" aria-modal="true" aria-labelledby="delTitle">
+      <h2 id="delTitle">ລຶບຂ່າວນີ້ບໍ?</h2>
+      <p id="delText"></p>
+      <p class="meta">ລຶບແລ້ວກູ້ຄືນບໍ່ໄດ້. ຖ້າຢາກເຊື່ອງໄວ້ຊົ່ວຄາວ ໃຫ້ຍົກເລີກ "ເຜີຍແຜ່" ແທນ.</p>
+      <div class="form__actions">
+        <button class="btn btn--outline" data-close>ຍົກເລີກ</button>
+        <button class="btn btn--danger" id="confirmDelete">ລຶບຖາວອນ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="db.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
