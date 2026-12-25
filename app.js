@@ -70,6 +70,7 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "10 ປີ ທາງລົດໄຟ ລາວ-ຈີນ", src: "videos/laos-china-railway.mp4", poster: "videos/laos-china-railway.jpg", len: "1:03", cat: "travel" },
   { title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ", src: "videos/route13.mp4", poster: "videos/route13.jpg", len: "0:51", cat: "travel" },
   { title: "ລະຫັດໄປສະນີລາວ 7,766 ລະຫັດ", src: "videos/laopost-postcode.mp4", poster: "videos/laopost-postcode.jpg", len: "0:41", cat: "society" },
   { title: "Unitel Logistics ລົງທຶນ 600 ລ້ານ $", src: "videos/logistics-map.mp4", poster: "videos/logistics-map.jpg", len: "1:04", cat: "economy" },
@@ -435,7 +436,10 @@ async function loadVideosFromDB() {
     .from("videos").select("*").eq("published", true)
     .order("sort_order", { ascending: true }).order("created_at", { ascending: false });
   if (error || !data?.length) return; // ຍັງບໍ່ມີຕາຕະລາງ ຫຼື ບໍ່ມີວິດີໂອ: ໃຊ້ລາຍການໃນໄຟລ໌
-  REELS = data.map((v) => ({ title: v.title, src: v.video_url, poster: v.poster_url, len: v.duration, cat: v.category }));
+  const fromDB = data.map((v) => ({ title: v.title, src: v.video_url, poster: v.poster_url, len: v.duration, cat: v.category }));
+  // ວິດີໂອໃໝ່ໃນໄຟລ໌ທີ່ຍັງບໍ່ຢູ່ໃນຖານຂໍ້ມູນ ສະແດງກ່ອນ
+  const have = new Set(fromDB.map((v) => v.src));
+  REELS = [...REELS.filter((v) => !have.has(v.src)), ...fromDB];
   renderReels();
 }
 
