@@ -23,6 +23,7 @@
       .order("sort_order", { ascending: true }).order("created_at", { ascending: false });
     $("#vSetup").hidden = !error;
     $("#vNewBtn").disabled = !!error || !isAdmin;
+    $("#vImportBtn").disabled = !!error || !isAdmin;
     if (error) { vids = []; render(); return; }
     vids = data;
     render();
@@ -131,6 +132,29 @@
 
   // ---------- ປຸ່ມ ----------
   $("#vNewBtn").addEventListener("click", () => openEditor(null));
+
+  // ນຳເຂົ້າວິດີໂອໃໝ່ຈາກ data/videos.json (ຂ້າມໂຕທີ່ມີລິ້ງດຽວກັນຢູ່ແລ້ວ)
+  $("#vImportBtn").addEventListener("click", async () => {
+    const btn = $("#vImportBtn");
+    btn.disabled = true;
+    try {
+      const r = await fetch("data/videos.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error("ບໍ່ພົບໄຟລ໌ data/videos.json");
+      const have = new Set(vids.map((v) => v.video_url));
+      const fresh = (await r.json()).filter((v) => !have.has(v.video_url))
+        .map(({ title, video_url, poster_url, duration, category, sort_order }) =>
+          ({ title, video_url, poster_url, duration, category, sort_order: sort_order ?? 0, published: true }));
+      if (!fresh.length) { toast("ວິດີໂອທັງໝົດຢູ່ໃນຖານຂໍ້ມູນແລ້ວ"); return; }
+      const { error } = await db.client.from("videos").insert(fresh);
+      if (error) throw error;
+      toast(`✅ ນຳເຂົ້າ ${fresh.length} ວິດີໂອແລ້ວ`);
+      await load();
+    } catch (err) {
+      toast("⚠️ ນຳເຂົ້າບໍ່ສຳເລັດ: " + (err.message || err));
+    } finally {
+      btn.disabled = !isAdmin;
+    }
+  });
   document.addEventListener("click", (e) => {
     const ed = e.target.closest("[data-vedit]");
     if (ed) openEditor(vids.find((v) => String(v.id) === ed.dataset.vedit));
