@@ -179,6 +179,7 @@ body { overflow-x: hidden; }
 .widget__title small { font-weight: 400; color: var(--muted); font-size: 12px; }
 .widget__title--light { color: #fff; border-color: rgba(255,255,255,.4); }
 .widget__note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.widget__note a { color: var(--red); font-weight: 600; }
 .widget--red { background: linear-gradient(135deg, var(--red), var(--red-deep)); color: #ffe3e7; }
 .popular { list-style: none; counter-reset: pop; display: grid; gap: 12px; }
 .popular li { counter-increment: pop; display: grid; grid-template-columns: 36px 1fr; gap: 10px; cursor: pointer; align-items: start; }
@@ -205,6 +206,12 @@ body { overflow-x: hidden; }
 .footer__soc { display: flex; flex-wrap: wrap; gap: 8px; }
 .footer__soc a { border: 1px solid rgba(255,255,255,.2); padding: 4px 12px; border-radius: 999px; font-size: 14px; }
 .footer__soc a:hover { background: var(--red); border-color: var(--red); }
+.footer__contact { margin-top: 12px; font-size: 15px; }
+.footer__contact a { color: #fff; font-weight: 700; }
+.wa-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 40px; padding: 6px 16px; border-radius: 999px; background: #1fa855; color: #fff !important; font-weight: 700; font-size: 14px; }
+.wa-btn:hover { background: #178a45; }
+.btn--wa { background: #1fa855; color: #fff; }
+.btn--wa:hover { background: #178a45; }
 .footer__bottom { border-top: 1px solid rgba(255,255,255,.08); text-align: center; padding: 16px; font-size: 13px; }
 
 /* ----- Modal ----- */

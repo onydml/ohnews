@@ -78,8 +78,10 @@ let REELS = [
 ];
 
 
-const RATES = [
-  ["USD", "21,450", "21,620"], ["THB", "628", "635"], ["CNY", "2,950", "2,985"], ["EUR", "23,180", "23,420"],
+// ອັດຕາແລກປ່ຽນ BCEL: GitHub Actions ອັບເດດ data/rates.json ທຸກມື້ (.github/workflows/rates.yml)
+const RATES_URLS = [
+  "https://raw.githubusercontent.com/onydml/ohnews/main/data/rates.json", // ອັບເດດທັນທີຫຼັງ bot commit
+  "data/rates.json",
 ];
 
 /* ---------- ເຄື່ອງມື ---------- */
@@ -248,7 +250,7 @@ function closeVideo() {
 function renderSidebar() {
   $("#popular").innerHTML = [...NEWS].sort((a, b) => b.views - a.views).slice(0, 5)
     .map((n) => `<li data-id="${n.id}"><span>${esc(n.title)}</span></li>`).join("");
-  $("#rates").innerHTML = RATES.map(([c, b, s]) => `<tr><td>${c}</td><td>${b}</td><td>${s}</td></tr>`).join("");
+
 }
 
 /* ---------- ໜ້າຕ່າງອ່ານຂ່າວ ---------- */
@@ -430,6 +432,30 @@ async function loadNews() {
   renderAll();
 }
 
+const fmtRate = (n) => Number(n).toLocaleString("en-US",
+  n >= 1000 ? { maximumFractionDigits: 0 } : n >= 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+
+async function loadRates() {
+  for (const url of RATES_URLS) {
+    try {
+      const r = await fetch(url, { cache: "no-cache" });
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (!Array.isArray(d.rates) || !d.rates.length) continue;
+      $("#rates").innerHTML = d.rates.map((x) =>
+        `<tr><td title="${esc(x.name)}">${esc(x.code)}</td><td>${fmtRate(x.buy)}</td><td>${fmtRate(x.sell)}</td></tr>`).join("");
+      const [y, m, day] = String(d.date).split("-");
+      const note = $("#ratesNote");
+      note.textContent = `ອັບເດດ ${day}/${m}/${y} · ທີ່ມາ: `;
+      const a = document.createElement("a");
+      Object.assign(a, { href: d.source_url, target: "_blank", rel: "noopener", textContent: "ທະນາຄານການຄ້າຕ່າງປະເທດລາວ (BCEL)" });
+      note.append(a);
+      return;
+    } catch { /* ລອງແຫຼ່ງຖັດໄປ */ }
+  }
+  $("#ratesNote").textContent = "ໂຫຼດອັດຕາແລກປ່ຽນບໍ່ໄດ້ ກະລຸນາລອງໃໝ່ພາຍຫຼັງ";
+}
+
 async function loadVideosFromDB() {
   if (!window.OhDB?.ready) return;
   const { data, error } = await OhDB.client
@@ -448,6 +474,7 @@ renderAll();
 loadVideosFromDB();
 renderReels();
 bindEvents();
+loadRates();
 
 // ລິ້ງໝວດຈາກໜ້າອື່ນ ເຊັ່ນ index.html#cat-economy
 function routeCategory() {

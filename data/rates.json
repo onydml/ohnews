@@ -1,0 +1,38 @@
+{
+  "source": "BCEL",
+  "source_url": "https://www.bcel.com.la/bcel/exchange-rate.html?lang=en",
+  "date": "2026-12-25",
+  "updated_at": "2026-12-25T21:26+07:00",
+  "rates": [
+    {
+      "code": "USD",
+      "name": "ໂດລາສະຫະລັດ",
+      "buy": 22419.0,
+      "sell": 22737.0
+    },
+    {
+      "code": "THB",
+      "name": "ບາດໄທ",
+      "buy": 664.86,
+      "sell": 678.13
+    },
+    {
+      "code": "CNY",
+      "name": "ຢວນຈີນ",
+      "buy": 3351.0,
+      "sell": 3417.0
+    },
+    {
+      "code": "EUR",
+      "name": "ເອີໂຣ",
+      "buy": 23936.0,
+      "sell": 24410.0
+    },
+    {
+      "code": "VND",
+      "name": "ດົ່ງຫວຽດນາມ",
+      "buy": 0.8558,
+      "sell": 0.8728
+    }
+  ]
+}

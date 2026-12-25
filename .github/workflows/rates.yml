@@ -1,0 +1,42 @@
+# ອັບເດດອັດຕາແລກປ່ຽນ BCEL ໃນເວັບ OhNews ທຸກມື້
+name: Update BCEL exchange rates
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 09:30 ເວລາວຽງຈັນ
+    - cron: "0 6 * * *"    # 13:00 ເວລາວຽງຈັນ (ສຳຮອງ ຖ້າ BCEL ອັບເດດຊ້າ)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch rates from BCEL
+        run: python3 scripts/update_rates.py
+
+      - name: Commit and publish if changed
+        run: |
+          if git diff --quiet -- data/rates.json || [ "$(git diff -U0 -- data/rates.json | grep '^[+-] ' | grep -vc updated_at)" = "0" ]; then
+            echo "ອັດຕາບໍ່ປ່ຽນ"; exit 0
+          fi
+          git config user.name "ohnews-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rates.json
+          git commit -m "Update BCEL exchange rates $(jq -r .date data/rates.json)"
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages --force
