@@ -70,6 +70,7 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "ປີໃໝ່ນີ້ ກັບບ້ານໃຫ້ຄົບທຸກຄົນ", src: "videos/2026-12-26-road-safety.mp4", poster: "videos/2026-12-26-road-safety.jpg", len: "0:56", cat: "society" },
   { title: "10 ປີ ທາງລົດໄຟ ລາວ-ຈີນ", src: "videos/laos-china-railway.mp4", poster: "videos/laos-china-railway.jpg", len: "1:03", cat: "travel" },
   { title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ", src: "videos/route13.mp4", poster: "videos/route13.jpg", len: "0:51", cat: "travel" },
   { title: "ລະຫັດໄປສະນີລາວ 7,766 ລະຫັດ", src: "videos/laopost-postcode.mp4", poster: "videos/laopost-postcode.jpg", len: "0:41", cat: "society" },
