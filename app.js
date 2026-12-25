@@ -449,7 +449,17 @@ loadVideosFromDB();
 renderReels();
 bindEvents();
 
+// ລິ້ງໝວດຈາກໜ້າອື່ນ ເຊັ່ນ index.html#cat-economy
+function routeCategory() {
+  const c = location.hash.match(/^#cat-(economy|society|tech|travel)$/);
+  if (!c) return;
+  setCategory(c[1]);
+  $("#latestTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+addEventListener("hashchange", routeCategory);
+
 loadNews().finally(() => {
   const m = location.hash.match(/^#news-([\w-]+)$/);
   if (m) openArticle(m[1]);
+  routeCategory();
 });
