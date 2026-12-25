@@ -42,6 +42,7 @@
     isAdmin = data === true;
     $("#notAdmin").hidden = isAdmin;
     $("#newBtn").disabled = !isAdmin;
+    $("#importBtn").disabled = !isAdmin;
     document.dispatchEvent(new CustomEvent("ohadmin:ready", { detail: { isAdmin } }));
     await loadRows();
   }
@@ -197,6 +198,29 @@
 
   // ---------- ປຸ່ມທົ່ວໄປ ----------
   $("#newBtn").addEventListener("click", () => openEditor(null));
+
+  // ນຳເຂົ້າໂພສປະຈຳວັນ (data/posts.json) ເຂົ້າຖານຂໍ້ມູນ ເພື່ອໃຫ້ແກ້ໄຂ/ລຶບໄດ້
+  $("#importBtn").addEventListener("click", async () => {
+    const btn = $("#importBtn");
+    btn.disabled = true;
+    try {
+      const r = await fetch("data/posts.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error("ບໍ່ພົບໄຟລ໌ data/posts.json");
+      const have = new Set(rows.map((x) => x.title.trim()));
+      const fresh = (await r.json()).filter((x) => !have.has(x.title.trim()));
+      if (!fresh.length) { toast("ໂພສທັງໝົດຢູ່ໃນຖານຂໍ້ມູນແລ້ວ"); return; }
+      const records = fresh.map(({ title, excerpt, content, category, image_url, image_credit, featured, created_at }) =>
+        ({ title, excerpt, content, category, image_url, image_credit, featured, created_at, published: true }));
+      const { error } = await db.client.from("news").insert(records);
+      if (error) throw error;
+      toast(`✅ ນຳເຂົ້າ ${records.length} ໂພສແລ້ວ`);
+      await loadRows();
+    } catch (err) {
+      toast("⚠️ ນຳເຂົ້າບໍ່ສຳເລັດ: " + (err.message || err));
+    } finally {
+      btn.disabled = !isAdmin;
+    }
+  });
   document.addEventListener("click", (e) => {
     const ed = e.target.closest("[data-edit]");
     if (ed) openEditor(rows.find((r) => String(r.id) === ed.dataset.edit));

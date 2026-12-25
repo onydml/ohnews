@@ -253,10 +253,10 @@ function renderSidebar() {
 /* ---------- ໜ້າຕ່າງອ່ານຂ່າວ ---------- */
 let lastFocus = null;
 function openArticle(id) {
-  const n = NEWS.find((x) => x.id === Number(id));
+  const n = NEWS.find((x) => String(x.id) === String(id));
   if (!n) return;
   lastFocus = document.activeElement;
-  $("#modalImg").innerHTML = thumb(n);
+  $("#modalImg").innerHTML = n.img ? `<img class="modal__full" src="${esc(n.img)}" alt="${esc(n.title)}">` : thumb(n);
   $("#modalCat").textContent = CATS[n.cat].name;
   $("#modalTitle").textContent = n.title;
   $("#modalMeta").textContent = `ໂດຍ ກອງບັນນາທິການ OhNews · ${timeAgo(n.mins)} · ອ່ານ ${fmtViews(n.views)} ຄັ້ງ${n.credit ? " · " + n.credit : ""}`;
@@ -401,13 +401,31 @@ function renderAll() {
   renderSidebar();
 }
 
-async function loadFromDB() {
-  if (!window.OhDB?.ready) return;
+// ໂພສປະຈຳວັນ ຈາກໄຟລ໌ data/posts.json (ສະແດງໄດ້ທັນທີ ບໍ່ຕ້ອງລັອກອິນ)
+async function loadStaticPosts() {
+  try {
+    const r = await fetch("data/posts.json", { cache: "no-cache" });
+    if (!r.ok) return [];
+    const rows = await r.json();
+    return rows.map((x) => ({ ...OhDB.toItem(x), id: x.key }));
+  } catch { return []; }
+}
+
+async function loadDBNews() {
+  if (!window.OhDB?.ready) return null;
   const { data, error } = await OhDB.client
     .from("news").select("*").eq("published", true)
     .order("created_at", { ascending: false }).limit(100);
-  if (error) { console.error("OhNews: ໂຫຼດຂ່າວບໍ່ສຳເລັດ", error); toast("⚠️ ໂຫຼດຂ່າວຈາກຖານຂໍ້ມູນບໍ່ໄດ້ ສະແດງຂ່າວຕົວຢ່າງແທນ"); return; }
-  NEWS = data.map(OhDB.toItem);
+  if (error) { console.error("OhNews: ໂຫຼດຂ່າວບໍ່ສຳເລັດ", error); return null; }
+  return data.map(OhDB.toItem);
+}
+
+// ລວມຂ່າວຈາກຖານຂໍ້ມູນ + ໄຟລ໌; ຖ້າຫົວຂໍ້ຊ້ຳ ໃຊ້ສະບັບໃນຖານຂໍ້ມູນ
+async function loadNews() {
+  const [stat, db] = await Promise.all([loadStaticPosts(), loadDBNews()]);
+  const base = db ?? NEWS;
+  const titles = new Set(base.map((n) => n.title.trim()));
+  NEWS = [...base, ...stat.filter((n) => !titles.has(n.title.trim()))].sort((a, b) => a.mins - b.mins);
   renderAll();
 }
 
@@ -427,7 +445,7 @@ loadVideosFromDB();
 renderReels();
 bindEvents();
 
-loadFromDB().finally(() => {
-  const m = location.hash.match(/^#news-(\d+)$/);
+loadNews().finally(() => {
+  const m = location.hash.match(/^#news-([\w-]+)$/);
   if (m) openArticle(m[1]);
 });

@@ -81,6 +81,8 @@ img { max-width: 100%; display: block; }
 /* ----- Thumbnails ----- */
 .thumb { position: relative; overflow: hidden; background: var(--red-deep); aspect-ratio: 16/10; }
 .thumb img, .thumb .art { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.thumb img { object-position: top; }
+.modal__full { width: 100%; max-height: 78vh; object-fit: contain; background: #111; display: block; }
 .art { display: grid; place-items: center; font-size: 56px; color: rgba(255,255,255,.9); }
 .art--economy { background: radial-gradient(circle at 75% 20%, #ff5a6e, transparent 45%), linear-gradient(135deg, #9b0d23, #3a0610); }
 .art--society { background: radial-gradient(circle at 20% 80%, #ff8a5c, transparent 45%), linear-gradient(135deg, #c8102e, #5a0a17); }
