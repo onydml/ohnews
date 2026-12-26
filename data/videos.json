@@ -3,7 +3,7 @@
     "title": "ປີໃໝ່ນີ້ ກັບບ້ານໃຫ້ຄົບທຸກຄົນ",
     "video_url": "videos/2026-12-26-road-safety.mp4",
     "poster_url": "videos/2026-12-26-road-safety.jpg",
-    "duration": "0:56",
+    "duration": "0:57",
     "category": "society",
     "sort_order": 0
   },
@@ -13,6 +13,38 @@
     "poster_url": "videos/laos-china-railway.jpg",
     "duration": "1:03",
     "category": "travel",
+    "sort_order": 0
+  },
+  {
+    "title": "ແມ່ໂທມາ ຂໍເງິນດ່ວນ ເຈົ້າຈະໂອນເລີຍບໍ?",
+    "video_url": "videos/2026-12-25-tech.mp4",
+    "poster_url": "videos/2026-12-25-tech.jpg",
+    "duration": "0:48",
+    "category": "tech",
+    "sort_order": 0
+  },
+  {
+    "title": "ລາວອອກຈາກບັນຊີດ້ອຍພັດທະນາແລ້ວ",
+    "video_url": "videos/2026-12-25-economy.mp4",
+    "poster_url": "videos/2026-12-25-economy.jpg",
+    "duration": "0:54",
+    "category": "economy",
+    "sort_order": 0
+  },
+  {
+    "title": "ພະນັນອອນລາຍ: ຕອນຕົ້ນໃຫ້ໄດ້ ຕອນທ້າຍໃຫ້ໝົດ",
+    "video_url": "videos/2026-12-25-society.mp4",
+    "poster_url": "videos/2026-12-25-society.jpg",
+    "duration": "0:45",
+    "category": "society",
+    "sort_order": 0
+  },
+  {
+    "title": "ເອນນີໂຍ ແມ່ນຫຍັງ? ປີໜ້າລາວອາດຮ້ອນກວ່າເກົ່າ",
+    "video_url": "videos/2026-12-25-knowledge.mp4",
+    "poster_url": "videos/2026-12-25-knowledge.jpg",
+    "duration": "0:48",
+    "category": "society",
     "sort_order": 0
   }
 ]

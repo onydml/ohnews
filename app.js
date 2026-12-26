@@ -70,8 +70,12 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
-  { title: "ປີໃໝ່ນີ້ ກັບບ້ານໃຫ້ຄົບທຸກຄົນ", src: "videos/2026-12-26-road-safety.mp4", poster: "videos/2026-12-26-road-safety.jpg", len: "0:56", cat: "society" },
+  { title: "ປີໃໝ່ນີ້ ກັບບ້ານໃຫ້ຄົບທຸກຄົນ", src: "videos/2026-12-26-road-safety.mp4", poster: "videos/2026-12-26-road-safety.jpg", len: "0:57", cat: "society" },
   { title: "10 ປີ ທາງລົດໄຟ ລາວ-ຈີນ", src: "videos/laos-china-railway.mp4", poster: "videos/laos-china-railway.jpg", len: "1:03", cat: "travel" },
+  { title: "ແມ່ໂທມາ ຂໍເງິນດ່ວນ ເຈົ້າຈະໂອນເລີຍບໍ?", src: "videos/2026-12-25-tech.mp4", poster: "videos/2026-12-25-tech.jpg", len: "0:48", cat: "tech" },
+  { title: "ລາວອອກຈາກບັນຊີດ້ອຍພັດທະນາແລ້ວ", src: "videos/2026-12-25-economy.mp4", poster: "videos/2026-12-25-economy.jpg", len: "0:54", cat: "economy" },
+  { title: "ພະນັນອອນລາຍ: ຕອນຕົ້ນໃຫ້ໄດ້ ຕອນທ້າຍໃຫ້ໝົດ", src: "videos/2026-12-25-society.mp4", poster: "videos/2026-12-25-society.jpg", len: "0:45", cat: "society" },
+  { title: "ເອນນີໂຍ ແມ່ນຫຍັງ? ປີໜ້າລາວອາດຮ້ອນກວ່າເກົ່າ", src: "videos/2026-12-25-knowledge.mp4", poster: "videos/2026-12-25-knowledge.jpg", len: "0:48", cat: "society" },
   { title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ", src: "videos/route13.mp4", poster: "videos/route13.jpg", len: "0:51", cat: "travel" },
   { title: "ລະຫັດໄປສະນີລາວ 7,766 ລະຫັດ", src: "videos/laopost-postcode.mp4", poster: "videos/laopost-postcode.jpg", len: "0:41", cat: "society" },
   { title: "Unitel Logistics ລົງທຶນ 600 ລ້ານ $", src: "videos/logistics-map.mp4", poster: "videos/logistics-map.jpg", len: "1:04", cat: "economy" },
@@ -255,6 +259,8 @@ function renderSidebar() {
 }
 
 /* ---------- ໜ້າຕ່າງອ່ານຂ່າວ ---------- */
+// ເຮັດໃຫ້ລິ້ງທີ່ມາ (https://...) ກົດໄດ້ ຫຼັງ escape ແລ້ວ
+const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 let lastFocus = null;
 function openArticle(id) {
   const n = NEWS.find((x) => String(x.id) === String(id));
@@ -266,7 +272,7 @@ function openArticle(id) {
   $("#modalMeta").textContent = `ໂດຍ ກອງບັນນາທິການ OhNews · ${timeAgo(n.mins)} · ອ່ານ ${fmtViews(n.views)} ຄັ້ງ${n.credit ? " · " + n.credit : ""}`;
   const paras = (n.content || "").split(/\n+/).map((t) => t.trim()).filter(Boolean);
   $("#modalText").innerHTML = `<p><strong>${esc(n.excerpt)}</strong></p>` + (paras.length
-    ? paras.map((t) => `<p>${esc(t)}</p>`).join("")
+    ? paras.map((t) => `<p>${linkify(t)}</p>`).join("")
     : `
     <p>ນີ້ແມ່ນເນື້ອຫາຕົວຢ່າງ ສຳລັບສະແດງໂຄງສ້າງໜ້າອ່ານຂ່າວຂອງ OhNews. ເມື່ອນຳໃຊ້ແທ້ ໃຫ້ໃສ່ເນື້ອຂ່າວເຕັມ ແຫຼ່ງຂ່າວ ແລະ ຮູບພາບທີ່ກ່ຽວຂ້ອງ.</p>
     <p>ແຕ່ລະຂ່າວສາມາດແນບວິດີໂອສັ້ນແນວຕັ້ງ 9:16 ຈາກ Facebook ຫຼື TikTok ຂອງ Oh News ເພື່ອໃຫ້ຜູ້ອ່ານເບິ່ງສະຫຼຸບໄດ້ພາຍໃນ 1 ນາທີ.</p>`);
@@ -428,6 +434,13 @@ async function loadDBNews() {
 async function loadNews() {
   const [stat, db] = await Promise.all([loadStaticPosts(), loadDBNews()]);
   const base = db ?? NEWS;
+  const fileByTitle = new Map(stat.map((n) => [n.title.trim(), n]));
+  for (const n of base) {
+    const f = fileByTitle.get(n.title.trim());
+    if (!f) continue;
+    if (f.content.length > n.content.length) n.content = f.content; // ເນື້ອຫາເຕັມຈາກໄຟລ໌
+    if (!n.img && f.img) n.img = f.img;
+  }
   const titles = new Set(base.map((n) => n.title.trim()));
   NEWS = [...base, ...stat.filter((n) => !titles.has(n.title.trim()))].sort((a, b) => a.mins - b.mins);
   renderAll();
