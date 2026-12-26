@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ເພີ່ມໂພສ Oh News ປະຈຳວັນ (5 ໂພສ) ເຂົ້າເວັບ
 
-ແລ່ນ: python3 scripts/add_daily.py <ໂຟນເດີທີ່ມີ posts.md ແລະ ohnews-*.png> <YYYY-MM-DD>
+ແລ່ນ: python3 scripts/add_daily.py <ໂຟນເດີທີ່ມີ posts.md (+ comments.md) ແລະ ຮູບ ohnews-*/poster-*.png> <YYYY-MM-DD>
 
 - ແປງຮູບ PNG ເປັນ JPG 1080 px ໄວ້ທີ່ img/daily/<date>/<key>.jpg (ຕ້ອງມີ ffmpeg)
 - ອ່ານ posts.md (## N. ໝວດ (ohnews-<key>.png)) ແລ້ວເພີ່ມເຂົ້າ data/posts.json
@@ -22,6 +22,29 @@ KEEP_DAYS = 30  # ເກັບໂພສໃນໄຟລ໌ຍ້ອນຫຼັ�
 CATS = {"story": "society", "tech": "tech", "economy": "economy", "society": "society", "knowledge": "society"}
 
 
+def parse_v2(md, comments):
+    """ຮູບແບບໃໝ່: ## N. ໝວດ: ຫົວຂໍ້ (poster-<key>.png | ohnews-<key>.png) + ### ຂໍ້ຄວາມໂພສ; ເນື້ອຫາເຕັມຈາກ comments.md"""
+    heads = list(re.finditer(r"^## (\d+)\. .*?\(((?:ohnews|poster)-(\w+)\.png)\)\s*$", md, flags=re.M))
+    cm = {}
+    if comments:
+        for m in re.finditer(r"^## (\d+)\.[^\n]*\n(.*?)(?=^## |\Z)", comments, flags=re.M | re.S):
+            cm[m.group(1)] = m.group(2).replace("📰 ລາຍລະອຽດຂ່າວ", "").strip()
+    out = []
+    for i, h in enumerate(heads):
+        body = md[h.end(): heads[i + 1].start() if i + 1 < len(heads) else len(md)]
+        m = re.search(r"^### ຂໍ້ຄວາມໂພສ\s*\n(.*?)(?=^### |\Z)", body, flags=re.M | re.S)
+        if not m:
+            continue
+        lines = [l for l in m.group(1).split("\n") if not l.strip().startswith(("#", "🤖"))]
+        paras = [p.strip() for p in "\n".join(lines).split("\n\n") if p.strip()]
+        if len(paras) < 2:
+            continue
+        excerpt = " · ".join(l.strip() for l in paras[1].split("\n") if l.strip())
+        content = cm.get(h.group(1)) or "\n\n".join(paras[2:])
+        out.append((h.group(3), paras[0], excerpt, content, h.group(2)))
+    return out
+
+
 def parse(md):
     parts = re.split(r"^## \d+\. .*?\(ohnews-(\w+)\.png\)\s*$", md, flags=re.M)
     out = []
@@ -31,21 +54,23 @@ def parse(md):
         paras = [p.strip() for p in "\n".join(lines).split("\n\n") if p.strip()]
         if len(paras) < 2:
             continue
-        out.append((key, paras[0], paras[1], "\n".join(paras[2:])))
+        out.append((key, paras[0], paras[1], "\n".join(paras[2:]), f"ohnews-{key}.png"))
     return out
 
 
 def main():
     src, date = Path(sys.argv[1]), sys.argv[2]
-    posts = parse((src / "posts.md").read_text(encoding="utf-8"))
+    md = (src / "posts.md").read_text(encoding="utf-8")
+    cfile = src / "comments.md"
+    posts = parse_v2(md, cfile.read_text(encoding="utf-8") if cfile.exists() else "") or parse(md)
     if not posts:
         raise SystemExit("ບໍ່ພົບໂພສໃນ posts.md")
     img_dir = ROOT / "img" / "daily" / date
     img_dir.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc).replace(second=0, microsecond=0)
     new = []
-    for i, (key, title, excerpt, content) in enumerate(posts):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src / f"ohnews-{key}.png"),
+    for i, (key, title, excerpt, content, fname) in enumerate(posts):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src / fname),
                         "-vf", "scale=1080:-2:flags=lanczos", "-q:v", "3", str(img_dir / f"{key}.jpg")], check=True)
         new.append({
             "key": f"{date}-{key}",
