@@ -266,7 +266,9 @@ function openArticle(id) {
   const n = NEWS.find((x) => String(x.id) === String(id));
   if (!n) return;
   lastFocus = document.activeElement;
-  $("#modalImg").innerHTML = n.img ? `<img class="modal__full" src="${esc(n.img)}" alt="${esc(n.title)}">` : thumb(n);
+  $("#modalImg").innerHTML = n.img
+    ? [n.img, ...(n.images || [])].map((src, i) => `<img class="modal__full" src="${esc(src)}" alt="${esc(n.title)}${i ? " (" + (i + 1) + ")" : ""}" loading="lazy">`).join("")
+    : thumb(n);
   $("#modalCat").textContent = CATS[n.cat].name;
   $("#modalTitle").textContent = n.title;
   $("#modalMeta").textContent = `ໂດຍ ກອງບັນນາທິການ OhNews · ${timeAgo(n.mins)} · ອ່ານ ${fmtViews(n.views)} ຄັ້ງ${n.credit ? " · " + n.credit : ""}`;
@@ -417,7 +419,7 @@ async function loadStaticPosts() {
     const r = await fetch("data/posts.json", { cache: "no-cache" });
     if (!r.ok) return [];
     const rows = await r.json();
-    return rows.map((x) => ({ ...OhDB.toItem(x), id: x.key }));
+    return rows.map((x) => ({ ...OhDB.toItem(x), id: x.key, images: x.images || [] }));
   } catch { return []; }
 }
 
@@ -439,7 +441,9 @@ async function loadNews() {
     const f = fileByTitle.get(n.title.trim());
     if (!f) continue;
     if (f.content.length > n.content.length) n.content = f.content; // ເນື້ອຫາເຕັມຈາກໄຟລ໌
-    if (!n.img && f.img) n.img = f.img;
+    // ຮູບຈາກໄຟລ໌ໃໝ່ກວ່າ (ເຊັ່ນ ອິນໂຟກຣາຟິກທີ່ອອກແບບໃໝ່) ແທນຮູບໃນເວັບເກົ່າ
+    if (f.img && (!n.img || n.img.startsWith("img/"))) { n.img = f.img; if (f.credit) n.credit = f.credit; }
+    if (f.images?.length) n.images = f.images;
   }
   const titles = new Set(base.map((n) => n.title.trim()));
   NEWS = [...base, ...stat.filter((n) => !titles.has(n.title.trim()))].sort((a, b) => a.mins - b.mins);
