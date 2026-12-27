@@ -28,7 +28,7 @@ def parse_v2(md, comments):
     cm = {}
     if comments:
         for m in re.finditer(r"^## (\d+)\.[^\n]*\n(.*?)(?=^## |\Z)", comments, flags=re.M | re.S):
-            cm[m.group(1)] = m.group(2).replace("📰 ລາຍລະອຽດຂ່າວ", "").strip()
+            cm[m.group(1)] = re.sub(r"^📰[^\n]*\n", "", m.group(2).strip()).strip()
     out = []
     for i, h in enumerate(heads):
         body = md[h.end(): heads[i + 1].start() if i + 1 < len(heads) else len(md)]
@@ -65,6 +65,8 @@ def main():
     posts = parse_v2(md, cfile.read_text(encoding="utf-8") if cfile.exists() else "") or parse(md)
     if not posts:
         raise SystemExit("ບໍ່ພົບໂພສໃນ posts.md")
+    skip = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else set()  # ເຊັ່ນ knowledge (ຍັງບໍ່ລົງ)
+    posts = [p for p in posts if p[0] not in skip]
     img_dir = ROOT / "img" / "daily" / date
     img_dir.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc).replace(second=0, microsecond=0)
