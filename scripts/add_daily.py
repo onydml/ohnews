@@ -84,7 +84,8 @@ def main():
         })
     old = json.loads(POSTS.read_text(encoding="utf-8")) if POSTS.exists() else []
     cutoff = (datetime.strptime(date, "%Y-%m-%d") - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
-    old = [p for p in old if not p["key"].startswith(date) and p["key"][:10] >= cutoff]
+    keys = {p["key"] for p in new}  # ແທນສະເພາະໂພສຊຸດນີ້ (ຂ່າວພິເສດຂອງວັນດຽວກັນຍັງຢູ່)
+    old = [p for p in old if p["key"] not in keys and p["key"][:10] >= cutoff]
     for p in old:
         p["featured"] = False  # ຂ່າວເດັ່ນສະເພາະຊຸດໃໝ່ລ່າສຸດ
     POSTS.write_text(json.dumps(new + old, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
