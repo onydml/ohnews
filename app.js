@@ -178,20 +178,66 @@ function renderGrid() {
   note.textContent = state.query ? `ຜົນການຄົ້ນຫາ “${state.query}”: ພົບ ${list.length} ຂ່າວ` : "";
 }
 
+// ສີຂອງແຕ່ລະໝວດ ສຳລັບວິດີໂອສັ້ນ
+const REEL_COLORS = { economy: "#0f7b4a", society: "#1f5fbf", tech: "#6b3fd1", travel: "#d4661b", knowledge: "#0b8585", story: "#a3326e" };
+
+function reelCard(r, i) {
+  const cat = r.cat in CATS ? r.cat : "society";
+  return `
+    <a class="reel" href="#" data-reel="${i}" style="--c:${REEL_COLORS[cat] || "#c8102e"}" aria-label="ເບິ່ງວິດີໂອ ${esc(r.title)}">
+      <div class="reel__cover">
+        ${r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy">` : `<div class="art art--${cat}" aria-hidden="true">${CATS[cat].icon}</div>`}
+        <span class="reel__play" aria-hidden="true">▶</span>
+        ${r.len ? `<span class="reel__len">${esc(r.len)}</span>` : ""}
+      </div>
+      <div class="reel__cap"><span class="reel__cat">${CATS[cat].icon} ${CATS[cat].name}</span>${esc(r.title)}</div>
+    </a>`;
+}
+
+let reelTab = "all"; // ແທັບໝວດ ໃນແຖວວິດີໂອ (ແບບຫຍໍ້)
+
 function renderReels() {
   $$("[data-reel-count]").forEach((el) => { el.textContent = `${REELS.length} ຄລິບ`; });
-  $("#videos").hidden = !REELS.length;
-  // ເລືອກໝວດແລ້ວ ສະແດງສະເພາະວິດີໂອໃນໝວດນັ້ນ
-  const list = REELS.map((r, i) => [r, i]).filter(([r]) => state.cat === "all" || r.cat === state.cat);
-  $("#videos").hidden = !list.length;
-  $("#reels").innerHTML = list.map(([r, i]) => `
-    <a class="reel" href="#" data-reel="${i}" aria-label="ເບິ່ງວິດີໂອ ${esc(r.title)}">
-      ${thumb({ img: r.poster, title: r.title, cat: r.cat in CATS ? r.cat : "society" })}
-      <span class="reel__brand">Oh News</span>
-      <span class="reel__play">▶</span>
-      <div class="reel__info">${esc(r.title)}${r.len ? `<small>⏱ ${esc(r.len)}</small>` : ""}</div>
-    </a>`).join("");
+  const catOf = (r) => (r.cat in CATS ? r.cat : "society");
+  const all = REELS.map((r, i) => [r, i]);
+  // ຈັດກຸ່ມຕາມໝວດ (ຕາມລຳດັບໃນເມນູ); ເລືອກໝວດໃນໜ້າເວັບແລ້ວ ສະແດງສະເພາະໝວດນັ້ນ
+  const groups = Object.keys(CATS)
+    .filter((c) => state.cat === "all" || c === state.cat)
+    .map((c) => [c, all.filter(([r]) => catOf(r) === c)])
+    .filter(([, list]) => list.length);
+  $("#videos").hidden = !groups.length;
+  const wrap = $("#reels");
+  const color = (c) => REEL_COLORS[c] || "#c8102e";
+
+  if (wrap.classList.contains("is-all") || state.cat !== "all") {
+    // ເບິ່ງທັງໝົດ: ແຍກເປັນກຸ່ມ ມີຫົວຂໍ້ນ້ອຍ ແລະ ສີຂອງແຕ່ລະໝວດ
+    wrap.innerHTML = groups.map(([c, list]) => `
+      <div class="rgroup" style="--c:${color(c)}">
+        <h3 class="rgroup__title"><span class="rgroup__icon">${CATS[c].icon}</span>${CATS[c].name}<small>${list.length} ຄລິບ</small></h3>
+        <div class="reels">${list.map(([r, i]) => reelCard(r, i)).join("")}</div>
+      </div>`).join("");
+    return;
+  }
+  // ແບບຫຍໍ້: ແທັບໝວດ + ແຖວດຽວ
+  if (reelTab !== "all" && !groups.some(([c]) => c === reelTab)) reelTab = "all";
+  const shown = reelTab === "all" ? all : groups.find(([c]) => c === reelTab)[1];
+  wrap.innerHTML = `
+    <div class="rtabs" role="tablist">
+      <button class="rtab${reelTab === "all" ? " is-active" : ""}" data-rtab="all" style="--c:#c8102e">ທັງໝົດ<small>${all.length}</small></button>
+      ${groups.map(([c, list]) => `<button class="rtab${reelTab === c ? " is-active" : ""}" data-rtab="${c}" style="--c:${color(c)}">${CATS[c].icon} ${CATS[c].name}<small>${list.length}</small></button>`).join("")}
+    </div>
+    <div class="reels">${shown.map(([r, i]) => reelCard(r, i)).join("")}</div>`;
 }
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-rtab]");
+  if (!t) return;
+  reelTab = t.dataset.rtab;
+  const x = $(".rtabs")?.scrollLeft || 0;
+  renderReels();
+  const tabs = $(".rtabs"), on = $(".rtab.is-active");
+  if (tabs && on) { tabs.scrollLeft = x; tabs.scrollTo({ left: on.offsetLeft - 16, behavior: "smooth" }); }
+});
 
 /* ---------- ຫຼິ້ນວິດີໂອ ---------- */
 // ແປງລິ້ງເປັນ embed: MP4 ຫຼິ້ນໂດຍກົງ, TikTok / YouTube / Facebook ໃຊ້ iframe
@@ -310,6 +356,7 @@ function toast(msg) {
 function showAllReels(all) {
   if (all && state.cat !== "all") setCategory("all");
   $("#reels").classList.toggle("is-all", all);
+  renderReels();
   const b = $("#reelsAll");
   b.textContent = all ? "← ຫຍໍ້ລົງ" : "ເບິ່ງທັງໝົດ →";
   b.setAttribute("aria-expanded", String(all));
