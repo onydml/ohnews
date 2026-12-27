@@ -72,6 +72,7 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "ພະຍາຄັນຄາກ ກັບ ບັ້ງໄຟຂໍຝົນ", tag: "ນິທານ 3 ມິຕິ", src: "videos/2026-12-27-toad-king-3d.mp4", poster: "videos/2026-12-27-toad-king-3d.jpg", len: "1:09", cat: "story" },
   { title: "ໃຜເຮັດໄຫຫີນໄວ້ກາງທົ່ງຊຽງຂວາງ?", src: "videos/2026-12-27-plain-of-jars.mp4", poster: "videos/2026-12-27-plain-of-jars.jpg", len: "0:50", cat: "story" },
   { title: "ລາວ VS ໂລກ EP 1: ລາວ ທຽບ ອັງກິດ", src: "videos/laos-vs-world-ep01.mp4", poster: "videos/laos-vs-world-ep01.jpg", len: "1:04", cat: "knowledge" },
   { title: "ປີໃໝ່ນີ້ ກັບບ້ານໃຫ້ຄົບທຸກຄົນ", src: "videos/2026-12-26-road-safety.mp4", poster: "videos/2026-12-26-road-safety.jpg", len: "0:57", cat: "society" },
@@ -191,7 +192,7 @@ function reelCard(r, i) {
         <span class="reel__play" aria-hidden="true">▶</span>
         ${r.len ? `<span class="reel__len">${esc(r.len)}</span>` : ""}
       </div>
-      <div class="reel__cap"><span class="reel__cat">${CATS[cat].icon} ${CATS[cat].name}</span>${esc(r.title)}</div>
+      <div class="reel__cap">${r.tag ? `<span class="reel__tag">🎬 ${esc(r.tag)}</span>` : ""}<span class="reel__cat">${CATS[cat].icon} ${CATS[cat].name}</span>${esc(r.title)}</div>
     </a>`;
 }
 
