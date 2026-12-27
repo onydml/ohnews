@@ -179,6 +179,7 @@ function renderGrid() {
 }
 
 function renderReels() {
+  $$("[data-reel-count]").forEach((el) => { el.textContent = `${REELS.length} ຄລິບ`; });
   $("#videos").hidden = !REELS.length;
   // ເລືອກໝວດແລ້ວ ສະແດງສະເພາະວິດີໂອໃນໝວດນັ້ນ
   const list = REELS.map((r, i) => [r, i]).filter(([r]) => state.cat === "all" || r.cat === state.cat);
@@ -306,6 +307,15 @@ function toast(msg) {
 }
 
 /* ---------- ເຫດການ ---------- */
+function showAllReels(all) {
+  if (all && state.cat !== "all") setCategory("all");
+  $("#reels").classList.toggle("is-all", all);
+  const b = $("#reelsAll");
+  b.textContent = all ? "← ຫຍໍ້ລົງ" : "ເບິ່ງທັງໝົດ →";
+  b.setAttribute("aria-expanded", String(all));
+  $("#videos").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function setCategory(cat) {
   state.cat = cat;
   state.shown = 6;
@@ -342,14 +352,14 @@ function bindEvents() {
   // "ເບິ່ງທັງໝົດ": ສະແດງວິດີໂອສັ້ນທຸກໂຕ (ທຸກໝວດ) ເປັນຕາຕະລາງ; ກົດອີກເທື່ອເພື່ອຫຍໍ້
   $("#reelsAll").addEventListener("click", (e) => {
     e.preventDefault();
-    const reels = $("#reels");
-    const all = !reels.classList.contains("is-all");
-    if (all && state.cat !== "all") setCategory("all");
-    reels.classList.toggle("is-all", all);
-    e.currentTarget.textContent = all ? "← ຫຍໍ້ລົງ" : "ເບິ່ງທັງໝົດ →";
-    e.currentTarget.setAttribute("aria-expanded", String(all));
-    $("#videos").scrollIntoView({ behavior: "smooth", block: "start" });
+    showAllReels(!$("#reels").classList.contains("is-all"));
   });
+  // ປຸ່ມ "ວິດີໂອສັ້ນ" ໃນເມນູ: ເປີດວິດີໂອທັງໝົດ
+  $$(".nav__link--video").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeMenu();
+    showAllReels(true);
+  }));
 
   const input = $("#searchInput");
   let tmr;
@@ -516,6 +526,7 @@ loadRates();
 
 // ລິ້ງໝວດຈາກໜ້າອື່ນ ເຊັ່ນ index.html#cat-economy
 function routeCategory() {
+  if (location.hash === "#videos") { showAllReels(true); return; }
   const c = location.hash.match(/^#cat-(economy|society|tech|travel|knowledge|story)$/);
   if (!c) return;
   setCategory(c[1]);
