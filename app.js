@@ -72,6 +72,7 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "ລາວ VS ໂລກ EP 1: ລາວ ທຽບ ອັງກິດ", src: "videos/laos-vs-world-ep01.mp4", poster: "videos/laos-vs-world-ep01.jpg", len: "1:04", cat: "knowledge" },
   { title: "ປີໃໝ່ນີ້ ກັບບ້ານໃຫ້ຄົບທຸກຄົນ", src: "videos/2026-12-26-road-safety.mp4", poster: "videos/2026-12-26-road-safety.jpg", len: "0:57", cat: "society" },
   { title: "10 ປີ ທາງລົດໄຟ ລາວ-ຈີນ", src: "videos/laos-china-railway.mp4", poster: "videos/laos-china-railway.jpg", len: "1:03", cat: "travel" },
   { title: "ແມ່ໂທມາ ຂໍເງິນດ່ວນ ເຈົ້າຈະໂອນເລີຍບໍ?", src: "videos/2026-12-25-tech.mp4", poster: "videos/2026-12-25-tech.jpg", len: "0:48", cat: "tech" },

@@ -1,11 +1,19 @@
 [
   {
+    "title": "ລາວ VS ໂລກ EP 1: ລາວ ທຽບ ອັງກິດ",
+    "video_url": "videos/laos-vs-world-ep01.mp4",
+    "poster_url": "videos/laos-vs-world-ep01.jpg",
+    "duration": "1:04",
+    "category": "knowledge",
+    "sort_order": 0
+  },
+  {
     "title": "ປີໃໝ່ນີ້ ກັບບ້ານໃຫ້ຄົບທຸກຄົນ",
     "video_url": "videos/2026-12-26-road-safety.mp4",
     "poster_url": "videos/2026-12-26-road-safety.jpg",
     "duration": "0:57",
     "category": "society",
-    "sort_order": 0
+    "sort_order": 1
   },
   {
     "title": "10 ປີ ທາງລົດໄຟ ລາວ-ຈີນ",
@@ -13,7 +21,7 @@
     "poster_url": "videos/laos-china-railway.jpg",
     "duration": "1:03",
     "category": "travel",
-    "sort_order": 0
+    "sort_order": 1
   },
   {
     "title": "ແມ່ໂທມາ ຂໍເງິນດ່ວນ ເຈົ້າຈະໂອນເລີຍບໍ?",
@@ -21,7 +29,7 @@
     "poster_url": "videos/2026-12-25-tech.jpg",
     "duration": "0:48",
     "category": "tech",
-    "sort_order": 0
+    "sort_order": 1
   },
   {
     "title": "ລາວອອກຈາກບັນຊີດ້ອຍພັດທະນາແລ້ວ",
@@ -29,7 +37,7 @@
     "poster_url": "videos/2026-12-25-economy.jpg",
     "duration": "0:54",
     "category": "economy",
-    "sort_order": 0
+    "sort_order": 1
   },
   {
     "title": "ພະນັນອອນລາຍ: ຕອນຕົ້ນໃຫ້ໄດ້ ຕອນທ້າຍໃຫ້ໝົດ",
@@ -37,7 +45,7 @@
     "poster_url": "videos/2026-12-25-society.jpg",
     "duration": "0:45",
     "category": "society",
-    "sort_order": 0
+    "sort_order": 1
   },
   {
     "title": "ເອນນີໂຍ ແມ່ນຫຍັງ? ປີໜ້າລາວອາດຮ້ອນກວ່າເກົ່າ",
@@ -45,6 +53,6 @@
     "poster_url": "videos/2026-12-25-knowledge.jpg",
     "duration": "0:48",
     "category": "knowledge",
-    "sort_order": 0
+    "sort_order": 1
   }
 ]
