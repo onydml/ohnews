@@ -10,7 +10,7 @@ create table if not exists public.videos (
   poster_url  text,                   -- ຮູບປົກ (ບໍ່ໃສ່ກໍໄດ້)
   duration    text,                   -- ເຊັ່ນ 0:51
   category    text        not null default 'society'
-              check (category in ('economy', 'society', 'tech', 'travel')),
+              check (category in ('economy', 'society', 'tech', 'travel', 'knowledge', 'story')),
   published   boolean     not null default true,
   sort_order  integer     not null default 0,   -- ນ້ອຍ = ສະແດງກ່ອນ
   created_at  timestamptz not null default now()

@@ -11,7 +11,7 @@ create table if not exists public.news (
   excerpt      text        not null default '',
   content      text        not null default '',
   category     text        not null default 'society'
-               check (category in ('economy', 'society', 'tech', 'travel')),
+               check (category in ('economy', 'society', 'tech', 'travel', 'knowledge', 'story')),
   image_url    text,
   image_credit text,
   featured     boolean     not null default false,

@@ -1,8 +1,8 @@
 /* OhNews — ໜ້າຈັດການຂ່າວ: ລັອກອິນ, ເພີ່ມ, ແກ້ໄຂ, ລຶບ */
 {
   const $ = (s) => document.querySelector(s);
-  const CAT_NAMES = { economy: "ເສດຖະກິດ", society: "ສັງຄົມ", tech: "ໄອທີ", travel: "ຄົມມະນາຄົມ" };
-  const CAT_ICONS = { economy: "📈", society: "🏘️", tech: "💻", travel: "🛣️" };
+  const CAT_NAMES = { economy: "ເສດຖະກິດ", society: "ສັງຄົມ", tech: "ໄອທີ", travel: "ຄົມມະນາຄົມ", knowledge: "ຄວາມຮູ້", story: "ເລົ່າເລື່ອງ" };
+  const CAT_ICONS = { economy: "📈", society: "🏘️", tech: "💻", travel: "🛣️", knowledge: "💡", story: "📖" };
   const BUCKET = "news-images";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtDate = (iso) => {

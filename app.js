@@ -7,6 +7,8 @@ const CATS = {
   society: { name: "ສັງຄົມ", icon: "🏘️" },
   tech:    { name: "ໄອທີ", icon: "💻" },
   travel:  { name: "ຄົມມະນາຄົມ", icon: "🛣️" },
+  knowledge: { name: "ຄວາມຮູ້", icon: "💡" },
+  story:   { name: "ເລົ່າເລື່ອງ", icon: "📖" },
 };
 
 let NEWS = [
@@ -75,11 +77,11 @@ let REELS = [
   { title: "ແມ່ໂທມາ ຂໍເງິນດ່ວນ ເຈົ້າຈະໂອນເລີຍບໍ?", src: "videos/2026-12-25-tech.mp4", poster: "videos/2026-12-25-tech.jpg", len: "0:48", cat: "tech" },
   { title: "ລາວອອກຈາກບັນຊີດ້ອຍພັດທະນາແລ້ວ", src: "videos/2026-12-25-economy.mp4", poster: "videos/2026-12-25-economy.jpg", len: "0:54", cat: "economy" },
   { title: "ພະນັນອອນລາຍ: ຕອນຕົ້ນໃຫ້ໄດ້ ຕອນທ້າຍໃຫ້ໝົດ", src: "videos/2026-12-25-society.mp4", poster: "videos/2026-12-25-society.jpg", len: "0:45", cat: "society" },
-  { title: "ເອນນີໂຍ ແມ່ນຫຍັງ? ປີໜ້າລາວອາດຮ້ອນກວ່າເກົ່າ", src: "videos/2026-12-25-knowledge.mp4", poster: "videos/2026-12-25-knowledge.jpg", len: "0:48", cat: "society" },
+  { title: "ເອນນີໂຍ ແມ່ນຫຍັງ? ປີໜ້າລາວອາດຮ້ອນກວ່າເກົ່າ", src: "videos/2026-12-25-knowledge.mp4", poster: "videos/2026-12-25-knowledge.jpg", len: "0:48", cat: "knowledge" },
   { title: "ທາງ 13 ເໜືອ ວຽງຈັນ–ວັງວຽງ", src: "videos/route13.mp4", poster: "videos/route13.jpg", len: "0:51", cat: "travel" },
   { title: "ລະຫັດໄປສະນີລາວ 7,766 ລະຫັດ", src: "videos/laopost-postcode.mp4", poster: "videos/laopost-postcode.jpg", len: "0:41", cat: "society" },
   { title: "Unitel Logistics ລົງທຶນ 600 ລ້ານ $", src: "videos/logistics-map.mp4", poster: "videos/logistics-map.jpg", len: "1:04", cat: "economy" },
-  { title: "ຮູ້ຫຼືບໍ່? ພະທາດຫຼວງ", src: "videos/thatluang.mp4", poster: "videos/thatluang.jpg", len: "0:13", cat: "society" },
+  { title: "ຮູ້ຫຼືບໍ່? ພະທາດຫຼວງ", src: "videos/thatluang.mp4", poster: "videos/thatluang.jpg", len: "0:13", cat: "story" },
 ];
 
 
@@ -177,7 +179,10 @@ function renderGrid() {
 
 function renderReels() {
   $("#videos").hidden = !REELS.length;
-  $("#reels").innerHTML = REELS.map((r, i) => `
+  // ເລືອກໝວດແລ້ວ ສະແດງສະເພາະວິດີໂອໃນໝວດນັ້ນ
+  const list = REELS.map((r, i) => [r, i]).filter(([r]) => state.cat === "all" || r.cat === state.cat);
+  $("#videos").hidden = !list.length;
+  $("#reels").innerHTML = list.map(([r, i]) => `
     <a class="reel" href="#" data-reel="${i}" aria-label="ເບິ່ງວິດີໂອ ${esc(r.title)}">
       ${thumb({ img: r.poster, title: r.title, cat: r.cat in CATS ? r.cat : "society" })}
       <span class="reel__brand">Oh News</span>
@@ -306,6 +311,7 @@ function setCategory(cat) {
   $$(".chip").forEach((c) => c.classList.toggle("is-active", c.dataset.cat === cat));
   $$(".nav__link[data-cat]").forEach((c) => c.classList.toggle("is-active", c.dataset.cat === cat));
   renderGrid();
+  renderReels();
 }
 
 function bindEvents() {
@@ -444,6 +450,7 @@ async function loadNews() {
     // ຮູບຈາກໄຟລ໌ໃໝ່ກວ່າ (ເຊັ່ນ ອິນໂຟກຣາຟິກທີ່ອອກແບບໃໝ່) ແທນຮູບໃນເວັບເກົ່າ
     if (f.img && (!n.img || n.img.startsWith("img/"))) { n.img = f.img; if (f.credit) n.credit = f.credit; }
     if (f.images?.length) n.images = f.images;
+    if (f.cat && f.cat !== n.cat) n.cat = f.cat; // ໝວດໃໝ່ (ຄວາມຮູ້ / ເລົ່າເລື່ອງ) ຈາກໄຟລ໌
   }
   const titles = new Set(base.map((n) => n.title.trim()));
   NEWS = [...base, ...stat.filter((n) => !titles.has(n.title.trim()))].sort((a, b) => a.mins - b.mins);
@@ -496,7 +503,7 @@ loadRates();
 
 // ລິ້ງໝວດຈາກໜ້າອື່ນ ເຊັ່ນ index.html#cat-economy
 function routeCategory() {
-  const c = location.hash.match(/^#cat-(economy|society|tech|travel)$/);
+  const c = location.hash.match(/^#cat-(economy|society|tech|travel|knowledge|story)$/);
   if (!c) return;
   setCategory(c[1]);
   $("#latestTitle").scrollIntoView({ behavior: "smooth", block: "start" });

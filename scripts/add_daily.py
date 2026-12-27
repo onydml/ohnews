@@ -19,7 +19,7 @@ POSTS = ROOT / "data" / "posts.json"
 KEEP_DAYS = 30  # ເກັບໂພສໃນໄຟລ໌ຍ້ອນຫຼັງບໍ່ເກີນຈຳນວນມື້ນີ້
 
 # ໝວດໃນ posts.md → ໝວດຂອງເວັບ (economy, society, tech, travel)
-CATS = {"story": "society", "tech": "tech", "economy": "economy", "society": "society", "knowledge": "society"}
+CATS = {"story": "story", "tech": "tech", "economy": "economy", "society": "society", "knowledge": "knowledge"}
 
 
 def parse_v2(md, comments):

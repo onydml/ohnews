@@ -257,6 +257,7 @@ body { overflow-x: hidden; }
   .burger { display: flex; }
   .nav { display: none; }
   .nav.is-open { display: block; }
+  .header.search-open .nav.is-open { padding-top: 62px; }
   .nav__inner { flex-direction: column; }
   .nav__link--video { margin-left: 0; }
   .burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }

@@ -3,7 +3,7 @@ window.OhDB = (() => {
   const cfg = window.OHNEWS_CONFIG || {};
   const ready = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase);
   const client = ready ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
-  const CATEGORIES = ["economy", "society", "tech", "travel"];
+  const CATEGORIES = ["economy", "society", "tech", "travel", "knowledge", "story"];
 
   // ແປງແຖວຈາກຖານຂໍ້ມູນ ເປັນຮູບແບບທີ່ໜ້າເວັບໃຊ້
   const toItem = (r) => ({
