@@ -152,6 +152,7 @@ body { overflow-x: hidden; }
 /* ----- Reels ----- */
 .block--dark { background: linear-gradient(160deg, #2a0710, #120306); border-radius: 16px; padding: 22px; }
 .block--dark .block__head { border-color: rgba(255,255,255,.12); }
+.reels.is-all { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); overflow: visible; scroll-snap-type: none; }
 .reels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
 .reel { position: relative; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden; scroll-snap-align: start; cursor: pointer; color: #fff; }
 .reel .thumb { position: absolute; inset: 0; aspect-ratio: auto; }

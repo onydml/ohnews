@@ -338,6 +338,18 @@ function bindEvents() {
 
   $("#loadMore").addEventListener("click", () => { state.shown += 6; renderGrid(); });
 
+  // "ເບິ່ງທັງໝົດ": ສະແດງວິດີໂອສັ້ນທຸກໂຕ (ທຸກໝວດ) ເປັນຕາຕະລາງ; ກົດອີກເທື່ອເພື່ອຫຍໍ້
+  $("#reelsAll").addEventListener("click", (e) => {
+    e.preventDefault();
+    const reels = $("#reels");
+    const all = !reels.classList.contains("is-all");
+    if (all && state.cat !== "all") setCategory("all");
+    reels.classList.toggle("is-all", all);
+    e.currentTarget.textContent = all ? "← ຫຍໍ້ລົງ" : "ເບິ່ງທັງໝົດ →";
+    e.currentTarget.setAttribute("aria-expanded", String(all));
+    $("#videos").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   const input = $("#searchInput");
   let tmr;
   input.addEventListener("input", () => {
