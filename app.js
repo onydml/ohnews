@@ -72,6 +72,7 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "WhatsApp ຈະໃຊ້ບໍ່ໄດ້ໃນມືຖືເກົ່າ ແທ້ບໍ?", src: "videos/2026-12-28-whatsapp.mp4", poster: "videos/2026-12-28-whatsapp.jpg", len: "0:49", cat: "tech" },
   { title: "ພະຍາຄັນຄາກ ກັບ ບັ້ງໄຟຂໍຝົນ", tag: "ນິທານ 3 ມິຕິ", src: "videos/2026-12-27-toad-king-3d.mp4", poster: "videos/2026-12-27-toad-king-3d.jpg", len: "1:09", cat: "story" },
   { title: "ໃຜເຮັດໄຫຫີນໄວ້ກາງທົ່ງຊຽງຂວາງ?", src: "videos/2026-12-27-plain-of-jars.mp4", poster: "videos/2026-12-27-plain-of-jars.jpg", len: "0:50", cat: "story" },
   { title: "ລາວ VS ໂລກ EP 1: ລາວ ທຽບ ອັງກິດ", src: "videos/laos-vs-world-ep01.mp4", poster: "videos/laos-vs-world-ep01.jpg", len: "1:04", cat: "knowledge" },
