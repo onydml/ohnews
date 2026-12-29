@@ -72,6 +72,7 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "ຫຼວງພະບາງ ບໍ່ໄດ້ຊື່ນີ້ມາແຕ່ທຳອິດ", tag: "ປະຫວັດສາດ 3 ມິຕິ", src: "videos/2026-12-29-luang-prabang-3d.mp4", poster: "videos/2026-12-29-luang-prabang-3d.jpg", len: "1:26", cat: "story" },
   { title: "ລູກຫຼານເຈົ້າຈະໄດ້ຮຽນ ປ.6 ບໍ?", src: "videos/2026-12-29-school-6-3-3.mp4", poster: "videos/2026-12-29-school-6-3-3.jpg", len: "0:52", cat: "society" },
   { title: "ລາວ VS ໂລກ EP 2: ລາວ ທຽບ ຫວຽດນາມ", src: "videos/laos-vs-world-ep02.mp4", poster: "videos/laos-vs-world-ep02.jpg", len: "1:09", cat: "economy" },
   { title: "ຂຸນລູ ນາງອົ້ວ: ນິທານຮັກ ແຫ່ງເມືອງກາສີ", tag: "ນິທານ 3 ມິຕິ", src: "videos/2026-12-29-khun-lu-nang-ua-3d.mp4", poster: "videos/2026-12-29-khun-lu-nang-ua-3d.jpg", len: "1:12", cat: "story" },
