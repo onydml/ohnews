@@ -84,3 +84,23 @@
   .data-table td:first-child { font-weight: 700; color: var(--ink); }
   .cta-band { padding: 26px 20px; }
 }
+
+/* ໜ້າສະຖິຕິ */
+.st-live { margin-top: 14px; font-size: 15px !important; color: #ffd0d7 !important; }
+.st-notice { background: var(--red-soft); color: var(--ink); border-left: 4px solid var(--red); padding: 14px 18px; border-radius: 10px; margin-bottom: 18px; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+.st-card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 22px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.st-card .st-ico { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: var(--red-soft); margin-bottom: 6px; }
+.st-card b { font-size: clamp(30px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.1; font-family: "Noto Sans", "Noto Sans Lao", sans-serif; }
+.st-card span:last-child { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.st-card em { font-style: normal; display: block; font-size: 13px; }
+.st-card--dark { background: linear-gradient(135deg, var(--red), var(--red-deep)); }
+.st-card--dark .st-ico { background: rgba(255,255,255,.18); }
+.st-card--dark b, .st-card--dark span:last-child { color: #fff; }
+.st-chart { display: flex; align-items: flex-end; gap: 6px; height: 220px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 18px 14px 34px; }
+.st-bar { flex: 1; position: relative; background: linear-gradient(180deg, var(--red), var(--red-dark)); border-radius: 6px 6px 2px 2px; min-height: 3px; }
+.st-bar.is-today { background: linear-gradient(180deg, #22c55e, #15803d); }
+.st-bar i { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; color: var(--ink); white-space: nowrap; }
+.st-bar small { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.st-foot { margin-top: 14px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) { .st-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .st-card { padding: 16px 10px; border-radius: 16px; } .st-card .st-ico { width: 44px; height: 44px; font-size: 20px; } .st-bar i { display: none; } .st-bar:nth-child(odd) small { display: none; } }
