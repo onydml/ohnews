@@ -166,8 +166,8 @@ function renderGrid() {
   const grid = $("#newsGrid");
   grid.innerHTML = list.length
     ? list.slice(0, state.shown).map((n, i) => `
-      <article class="card" data-id="${n.id}" style="animation-delay:${(i % 6) * 60}ms">
-        ${thumb(n)}
+      <article class="card${n.video ? " card--clip" : ""}" data-id="${n.id}" style="animation-delay:${(i % 6) * 60}ms">
+        ${thumb(n)}${n.video ? `<span class="clip-badge">▶ ມີຄລິບ</span>` : ""}
         <div class="card__body">
           <span><span class="badge badge--soft">${CATS[n.cat].name}</span></span>
           <h3>${esc(n.title)}</h3>
@@ -324,9 +324,12 @@ function openArticle(id) {
   const n = NEWS.find((x) => String(x.id) === String(id));
   if (!n) return;
   lastFocus = document.activeElement;
-  $("#modalImg").innerHTML = n.img
+  const clip = n.video
+    ? `<video class="modal__video" src="${esc(n.video)}" poster="${esc(n.video.replace(/\.mp4$/, ".jpg"))}" controls playsinline preload="metadata"></video>`
+    : "";
+  $("#modalImg").innerHTML = clip + (n.img
     ? [n.img, ...(n.images || [])].map((src, i) => `<img class="modal__full" src="${esc(src)}" alt="${esc(n.title)}${i ? " (" + (i + 1) + ")" : ""}" loading="lazy">`).join("")
-    : thumb(n);
+    : thumb(n));
   $("#modalCat").textContent = CATS[n.cat].name;
   $("#modalTitle").textContent = n.title;
   $("#modalMeta").textContent = `ໂດຍ ກອງບັນນາທິການ OhNews · ${timeAgo(n.mins)} · ອ່ານ ${fmtViews(n.views)} ຄັ້ງ${n.credit ? " · " + n.credit : ""}`;
@@ -343,6 +346,7 @@ function openArticle(id) {
   $(".modal__close").focus();
 }
 function closeArticle() {
+  $$("#modalImg video").forEach((v) => v.pause());
   $("#modal").hidden = true;
   document.body.style.overflow = "";
   history.replaceState(null, "", location.pathname);
@@ -500,7 +504,7 @@ async function loadStaticPosts() {
     const r = await fetch("data/posts.json", { cache: "no-cache" });
     if (!r.ok) return [];
     const rows = await r.json();
-    return rows.map((x) => ({ ...OhDB.toItem(x), id: x.key, images: x.images || [] }));
+    return rows.map((x) => ({ ...OhDB.toItem(x), id: x.key, images: x.images || [], video: x.video || null }));
   } catch { return []; }
 }
 
@@ -525,6 +529,7 @@ async function loadNews() {
     // ຮູບຈາກໄຟລ໌ໃໝ່ກວ່າ (ເຊັ່ນ ອິນໂຟກຣາຟິກທີ່ອອກແບບໃໝ່) ແທນຮູບໃນເວັບເກົ່າ
     if (f.img && (!n.img || n.img.startsWith("img/"))) { n.img = f.img; if (f.credit) n.credit = f.credit; }
     if (f.images?.length) n.images = f.images;
+    if (f.video) n.video = f.video;
     if (f.cat && f.cat !== n.cat) n.cat = f.cat; // ໝວດໃໝ່ (ຄວາມຮູ້ / ເລົ່າເລື່ອງ) ຈາກໄຟລ໌
   }
   const titles = new Set(base.map((n) => n.title.trim()));

@@ -89,6 +89,10 @@ img { max-width: 100%; display: block; }
 .thumb img { object-position: top; }
 .modal__full { width: 100%; max-height: 78vh; object-fit: contain; background: #111; display: block; }
 .modal__full + .modal__full { margin-top: 6px; }
+.modal__video { display: block; width: 100%; max-height: 78vh; background: #000; aspect-ratio: 9/16; object-fit: contain; }
+.modal__video + .modal__full { margin-top: 6px; }
+.card--clip { position: relative; }
+.clip-badge { position: absolute; top: 10px; right: 10px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
 .art { display: grid; place-items: center; font-size: 56px; color: rgba(255,255,255,.9); }
 .art--economy { background: radial-gradient(circle at 75% 20%, #ff5a6e, transparent 45%), linear-gradient(135deg, #9b0d23, #3a0610); }
 .art--society { background: radial-gradient(circle at 20% 80%, #ff8a5c, transparent 45%), linear-gradient(135deg, #c8102e, #5a0a17); }
