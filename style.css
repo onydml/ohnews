@@ -300,3 +300,5 @@ body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.rgroup__badge { font-style: normal; font-size: 11px; font-weight: 700; background: var(--c); color: #fff; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }

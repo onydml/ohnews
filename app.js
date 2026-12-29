@@ -189,15 +189,24 @@ const REEL_COLORS = { economy: "#0f7b4a", society: "#1f5fbf", tech: "#6b3fd1", t
 function reelCard(r, i) {
   const cat = r.cat in CATS ? r.cat : "society";
   return `
-    <a class="reel" href="#" data-reel="${i}" style="--c:${REEL_COLORS[cat] || "#c8102e"}" aria-label="ເບິ່ງວິດີໂອ ${esc(r.title)}">
+    <a class="reel" href="#" data-reel="${i}" style="--c:${seriesOf(r)?.sr.color || REEL_COLORS[cat] || "#c8102e"}" aria-label="ເບິ່ງວິດີໂອ ${esc(r.title)}">
       <div class="reel__cover">
         ${r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy">` : `<div class="art art--${cat}" aria-hidden="true">${CATS[cat].icon}</div>`}
         <span class="reel__play" aria-hidden="true">▶</span>
         ${r.len ? `<span class="reel__len">${esc(r.len)}</span>` : ""}
       </div>
-      <div class="reel__cap">${r.tag ? `<span class="reel__tag">🎬 ${esc(r.tag)}</span>` : ""}<span class="reel__cat">${CATS[cat].icon} ${CATS[cat].name}</span>${esc(r.title)}</div>
+      <div class="reel__cap">${seriesOf(r) ? `<span class="reel__tag">${seriesOf(r).sr.icon} ${esc(seriesOf(r).sr.name)} · EP ${seriesOf(r).ep}</span>` : r.tag ? `<span class="reel__tag">🎬 ${esc(r.tag)}</span>` : ""}<span class="reel__cat">${CATS[cat].icon} ${CATS[cat].name}</span>${esc(r.title)}</div>
     </a>`;
 }
+
+// ຊີຣີ: ລວມທຸກ EP ໄວ້ແຖວດຽວ ລຽງຕາມລຳດັບ (ຮູ້ຈາກຊື່ວິດີໂອ)
+const SERIES = [
+  { id: "lvw", name: "ລາວ VS ໂລກ", icon: "🌏", color: "#b3121f", re: /^ລາວ\s*VS\s*ໂລກ\s*(?:\|\s*)?EP\s*(\d+)/i },
+];
+const seriesOf = (r) => {
+  for (const sr of SERIES) { const m = String(r.title || "").match(sr.re); if (m) return { sr, ep: +m[1] }; }
+  return null;
+};
 
 let reelTab = "all"; // ແທັບໝວດ ໃນແຖວວິດີໂອ (ແບບຫຍໍ້)
 
@@ -206,19 +215,27 @@ function renderReels() {
   const catOf = (r) => (r.cat in CATS ? r.cat : "society");
   const all = REELS.map((r, i) => [r, i]);
   // ຈັດກຸ່ມຕາມໝວດ (ຕາມລຳດັບໃນເມນູ); ເລືອກໝວດໃນໜ້າເວັບແລ້ວ ສະແດງສະເພາະໝວດນັ້ນ
-  const groups = Object.keys(CATS)
-    .filter((c) => state.cat === "all" || c === state.cat)
-    .map((c) => [c, all.filter(([r]) => catOf(r) === c)])
+  // ກຸ່ມຊີຣີ ມາກ່ອນ; ໃນມຸມມອງລວມ EP ຂອງຊີຣີ ບໍ່ຊ້ຳໃນກຸ່ມໝວດ
+  const inAll = state.cat === "all";
+  const seriesGroups = inAll ? SERIES
+    .map((sr) => [sr.id, all.filter(([r]) => seriesOf(r)?.sr === sr).sort((a, b) => seriesOf(a[0]).ep - seriesOf(b[0]).ep)])
+    .filter(([, list]) => list.length) : [];
+  const catGroups = Object.keys(CATS)
+    .filter((c) => inAll || c === state.cat)
+    .map((c) => [c, all.filter(([r]) => catOf(r) === c && !(inAll && seriesOf(r)))])
     .filter(([, list]) => list.length);
+  const groups = [...seriesGroups, ...catGroups];
   $("#videos").hidden = !groups.length;
   const wrap = $("#reels");
-  const color = (c) => REEL_COLORS[c] || "#c8102e";
+  const SR = Object.fromEntries(SERIES.map((sr) => [sr.id, sr]));
+  const color = (c) => SR[c]?.color || REEL_COLORS[c] || "#c8102e";
+  const label = (c) => SR[c] ? `${SR[c].icon} ${SR[c].name}` : `${CATS[c].icon} ${CATS[c].name}`;
 
   if (wrap.classList.contains("is-all") || state.cat !== "all") {
     // ເບິ່ງທັງໝົດ: ແຍກເປັນກຸ່ມ ມີຫົວຂໍ້ນ້ອຍ ແລະ ສີຂອງແຕ່ລະໝວດ
     wrap.innerHTML = groups.map(([c, list]) => `
       <div class="rgroup" style="--c:${color(c)}">
-        <h3 class="rgroup__title"><span class="rgroup__icon">${CATS[c].icon}</span>${CATS[c].name}<small>${list.length} ຄລິບ</small></h3>
+        <h3 class="rgroup__title"><span class="rgroup__icon">${SR[c] ? SR[c].icon : CATS[c].icon}</span>${SR[c] ? SR[c].name : CATS[c].name}${SR[c] ? `<em class="rgroup__badge">ຊີຣີ</em>` : ""}<small>${list.length} ຄລິບ</small></h3>
         <div class="reels">${list.map(([r, i]) => reelCard(r, i)).join("")}</div>
       </div>`).join("");
     return;
@@ -229,7 +246,7 @@ function renderReels() {
   wrap.innerHTML = `
     <div class="rtabs" role="tablist">
       <button class="rtab${reelTab === "all" ? " is-active" : ""}" data-rtab="all" style="--c:#c8102e">ທັງໝົດ<small>${all.length}</small></button>
-      ${groups.map(([c, list]) => `<button class="rtab${reelTab === c ? " is-active" : ""}" data-rtab="${c}" style="--c:${color(c)}">${CATS[c].icon} ${CATS[c].name}<small>${list.length}</small></button>`).join("")}
+      ${groups.map(([c, list]) => `<button class="rtab${reelTab === c ? " is-active" : ""}" data-rtab="${c}" style="--c:${color(c)}">${label(c)}<small>${list.length}</small></button>`).join("")}
     </div>
     <div class="reels">${shown.map(([r, i]) => reelCard(r, i)).join("")}</div>`;
 }
@@ -567,7 +584,8 @@ async function loadVideosFromDB() {
     .from("videos").select("*").eq("published", true)
     .order("sort_order", { ascending: true }).order("created_at", { ascending: false });
   if (error || !data?.length) return; // ຍັງບໍ່ມີຕາຕະລາງ ຫຼື ບໍ່ມີວິດີໂອ: ໃຊ້ລາຍການໃນໄຟລ໌
-  const fromDB = data.map((v) => ({ title: v.title, src: v.video_url, poster: v.poster_url, len: v.duration, cat: v.category }));
+  const fileBySrc = Object.fromEntries(REELS.map((v) => [v.src, v]));
+  const fromDB = data.map((v) => ({ ...(fileBySrc[v.video_url] || {}), title: v.title, src: v.video_url, poster: v.poster_url, len: v.duration, cat: v.category }));
   // ວິດີໂອໃໝ່ໃນໄຟລ໌ທີ່ຍັງບໍ່ຢູ່ໃນຖານຂໍ້ມູນ ສະແດງກ່ອນ
   const have = new Set(fromDB.map((v) => v.src));
   REELS = [...REELS.filter((v) => !have.has(v.src)), ...fromDB];
