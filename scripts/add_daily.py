@@ -28,7 +28,7 @@ def parse_v2(md, comments):
     cm = {}
     if comments:
         for m in re.finditer(r"^## (\d+)\.[^\n]*\n(.*?)(?=^## |\Z)", comments, flags=re.M | re.S):
-            cm[m.group(1)] = re.sub(r"^📰[^\n]*\n", "", m.group(2).strip()).strip()
+            cm[m.group(1)] = re.sub(r"^(?:📰|📖)[^\n]*\n", "", m.group(2).strip()).strip()
     out = []
     for i, h in enumerate(heads):
         body = md[h.end(): heads[i + 1].start() if i + 1 < len(heads) else len(md)]
