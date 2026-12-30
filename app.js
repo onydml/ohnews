@@ -72,6 +72,8 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "ລາວ VS ໂລກ EP 3: ລາວ ທຽບ ຈີນ", src: "videos/laos-vs-world-ep03.mp4", poster: "videos/laos-vs-world-ep03.jpg", len: "1:10", cat: "knowledge" },
+  { title: "ໄປຕະຫຼາດປີໃໝ່ ເບິ່ງລາຄານີ້ກ່ອນ", src: "videos/2026-12-30-price-caps.mp4", poster: "videos/2026-12-30-price-caps.jpg", len: "0:46", cat: "economy" },
   { title: "ຫຼວງພະບາງ ບໍ່ໄດ້ຊື່ນີ້ມາແຕ່ທຳອິດ", tag: "ປະຫວັດສາດ 3 ມິຕິ", src: "videos/2026-12-29-luang-prabang-3d.mp4", poster: "videos/2026-12-29-luang-prabang-3d.jpg", len: "1:26", cat: "story" },
   { title: "ລູກຫຼານເຈົ້າຈະໄດ້ຮຽນ ປ.6 ບໍ?", src: "videos/2026-12-29-school-6-3-3.mp4", poster: "videos/2026-12-29-school-6-3-3.jpg", len: "0:52", cat: "society" },
   { title: "ລາວ VS ໂລກ EP 2: ລາວ ທຽບ ຫວຽດນາມ", src: "videos/laos-vs-world-ep02.mp4", poster: "videos/laos-vs-world-ep02.jpg", len: "1:09", cat: "economy" },

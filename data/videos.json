@@ -1,5 +1,21 @@
 [
   {
+    "title": "ລາວ VS ໂລກ EP 3: ລາວ ທຽບ ຈີນ",
+    "video_url": "videos/laos-vs-world-ep03.mp4",
+    "poster_url": "videos/laos-vs-world-ep03.jpg",
+    "duration": "1:10",
+    "category": "knowledge",
+    "sort_order": 0
+  },
+  {
+    "title": "ໄປຕະຫຼາດປີໃໝ່ ເບິ່ງລາຄານີ້ກ່ອນ",
+    "video_url": "videos/2026-12-30-price-caps.mp4",
+    "poster_url": "videos/2026-12-30-price-caps.jpg",
+    "duration": "0:46",
+    "category": "economy",
+    "sort_order": 0
+  },
+  {
     "title": "ຫຼວງພະບາງ ບໍ່ໄດ້ຊື່ນີ້ມາແຕ່ທຳອິດ",
     "video_url": "videos/2026-12-29-luang-prabang-3d.mp4",
     "poster_url": "videos/2026-12-29-luang-prabang-3d.jpg",
