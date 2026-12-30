@@ -42,8 +42,17 @@ window.OhStats = (() => {
   const fmt = (n) => Number(n || 0).toLocaleString("en-US");
   async function paintLive() {
     const els = document.querySelectorAll("[data-live-stats]");
-    if (!els.length) return;
+    const side = document.querySelector("[data-side-stats]");
+    if (!els.length && !side) return;
     const s = await stats();
+    if (side) {
+      side.hidden = !s;
+      if (s) {
+        side.querySelectorAll("[data-s]").forEach((el) => { el.textContent = fmt(el.dataset.s === "online" ? Math.max(1, s.online) : s[el.dataset.s]); });
+        const since = side.querySelector("[data-s-since]");
+        if (since && s.since) { const [y, m, d] = s.since.split("-").map(Number); since.textContent = `ນັບແຕ່ ${d}/${m}/${y}`; }
+      }
+    }
     els.forEach((el) => {
       if (!s) { el.hidden = true; return; }
       el.hidden = false;
@@ -51,7 +60,7 @@ window.OhStats = (() => {
     });
   }
   setTimeout(paintLive, 1200);
-  setInterval(paintLive, 30000);
+  setInterval(paintLive, 20000);
 
   return { stats, ping, fmt };
 })();

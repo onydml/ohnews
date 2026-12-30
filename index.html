@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612300015">
+  <link rel="stylesheet" href="style.css?v=202612300306">
 </head>
 <body>
 
@@ -105,6 +105,17 @@
 
       <!-- ແຖບຂ້າງ -->
       <aside class="layout__side">
+        <section class="widget widget--stats" data-side-stats hidden>
+          <h3 class="widget__title">ຜູ້ເຂົ້າຊົມ OhNews</h3>
+          <div class="sstat__live"><span class="live-dot" aria-hidden="true"></span><b data-s="online">–</b> ຄົນ ກຳລັງອ່ານຢູ່ຕອນນີ້</div>
+          <div class="sstat__grid">
+            <div><b data-s="views_today">–</b><span>ເປີດອ່ານ ມື້ນີ້</span></div>
+            <div><b data-s="visitors_today">–</b><span>ຜູ້ເຂົ້າຊົມ ມື້ນີ້</span></div>
+            <div><b data-s="views_total">–</b><span>ເປີດອ່ານທັງໝົດ</span></div>
+            <div><b data-s="visitors_total">–</b><span>ຜູ້ເຂົ້າຊົມທັງໝົດ</span></div>
+          </div>
+          <p class="widget__note"><span data-s-since></span> · <a href="stats.html">ເບິ່ງສະຖິຕິເຕັມ →</a></p>
+        </section>
         <section class="widget">
           <h3 class="widget__title">ອ່ານຫຼາຍທີ່ສຸດ</h3>
           <ol class="popular" id="popular"></ol>
@@ -203,9 +214,9 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="config.js?v=202612300015"></script>
-  <script src="track.js?v=202612300015"></script>
-  <script src="db.js?v=202612300015"></script>
-  <script src="app.js?v=202612300015"></script>
+  <script src="config.js?v=202612300306"></script>
+  <script src="track.js?v=202612300306"></script>
+  <script src="db.js?v=202612300306"></script>
+  <script src="app.js?v=202612300306"></script>
 </body>
 </html>
