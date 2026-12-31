@@ -72,6 +72,7 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "ເງິນເດືອນເຈົ້າ ຮອດ 3,4 ລ້ານແລ້ວບໍ?", src: "videos/2026-12-31-minimum-wage.mp4", poster: "videos/2026-12-31-minimum-wage.jpg", len: "0:47", cat: "economy" },
   { title: "ລາວ VS ໂລກ EP 3: ລາວ ທຽບ ຈີນ", src: "videos/laos-vs-world-ep03.mp4", poster: "videos/laos-vs-world-ep03.jpg", len: "1:10", cat: "knowledge" },
   { title: "ໄປຕະຫຼາດປີໃໝ່ ເບິ່ງລາຄານີ້ກ່ອນ", src: "videos/2026-12-30-price-caps.mp4", poster: "videos/2026-12-30-price-caps.jpg", len: "0:46", cat: "economy" },
   { title: "ຫຼວງພະບາງ ບໍ່ໄດ້ຊື່ນີ້ມາແຕ່ທຳອິດ", tag: "ປະຫວັດສາດ 3 ມິຕິ", src: "videos/2026-12-29-luang-prabang-3d.mp4", poster: "videos/2026-12-29-luang-prabang-3d.jpg", len: "1:26", cat: "story" },
