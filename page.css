@@ -120,3 +120,9 @@ a.pkg__sample:hover img { transform: scale(1.03); }
 .pkg__tag { top: auto; bottom: 10px; }
 .pkg__sample--video .pkg__tag { top: 10px; bottom: auto; }
 .pkg__sample--strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.pkg .price small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.pkg .price b { display: block; font-size: 24px; font-weight: 800; color: var(--ink); font-family: "Noto Sans", "Noto Sans Lao", sans-serif; }
+.pkg .price a { display: inline-block; margin-top: 4px; font-size: 14px; }
+.mk-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: -8px 0 22px; }
+.mk-line span { color: var(--muted); font-size: 14px; }

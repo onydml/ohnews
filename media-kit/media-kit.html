@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<title>OhNews ໂອນິວ · Media Kit 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700;800&family=Noto+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 210mm; height: 297mm; font-family: "Noto Sans Lao", "Noto Sans", sans-serif; color: #1d1d1f; background: #fff; }
+  .top { background: linear-gradient(135deg, #c8102e, #7a0a1c); color: #fff; padding: 11mm 12mm 9mm; position: relative; overflow: hidden; }
+  .top::after { content: ""; position: absolute; right: -40mm; top: -40mm; width: 110mm; height: 110mm; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.18), transparent 65%); }
+  .logo { display: flex; align-items: center; gap: 3mm; font-family: "Noto Sans"; font-weight: 800; font-size: 26pt; }
+  .logo b { background: #fff; color: #c8102e; border-radius: 3mm; padding: 0 2.5mm; }
+  .logo span.lao { font-family: "Noto Sans Lao"; font-size: 18pt; color: #ffd84d; margin-left: 1mm; }
+  .kit { position: absolute; right: 12mm; top: 12mm; font-family: "Noto Sans"; font-weight: 700; font-size: 10pt; border: 1px solid rgba(255,255,255,.6); border-radius: 99px; padding: 1.2mm 4mm; z-index: 1; }
+  .top h1 { font-size: 19pt; line-height: 1.35; margin-top: 4mm; font-weight: 800; }
+  .top p { font-size: 10.5pt; color: #ffe3e7; margin-top: 1.5mm; max-width: 150mm; line-height: 1.55; }
+  .wrap { padding: 7mm 12mm 0; }
+  h2 { font-size: 12.5pt; font-weight: 800; color: #c8102e; margin: 0 0 3mm; display: flex; align-items: center; gap: 2mm; }
+  h2::after { content: ""; flex: 1; height: 1px; background: #f0c9cf; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-bottom: 6mm; }
+  .fact { background: #fff5f6; border-radius: 3mm; padding: 3mm; text-align: center; }
+  .fact b { display: block; font-family: "Noto Sans"; font-size: 17pt; font-weight: 800; color: #c8102e; line-height: 1.2; }
+  .fact span { font-size: 8.5pt; color: #555; line-height: 1.4; display: block; }
+  .chan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-bottom: 6mm; }
+  .chan div { border: 1px solid #eee; border-radius: 3mm; padding: 2.5mm 3mm; font-size: 9pt; line-height: 1.45; }
+  .chan b { display: block; font-size: 10pt; }
+  .chan small { color: #c8102e; font-family: "Noto Sans"; font-size: 8pt; word-break: break-all; }
+  .pk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-bottom: 5mm; }
+  .card { border: 1.5px solid #eee; border-radius: 3.5mm; overflow: hidden; display: flex; flex-direction: column; }
+  .card.hot { border-color: #c8102e; }
+  .card .img { height: 38mm; background: #111 center top / cover no-repeat; position: relative; }
+  .card .img.strip { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .card .img.strip i { background: center top / cover no-repeat; }
+  .card .badge { position: absolute; left: 2mm; top: 2mm; background: #c8102e; color: #fff; font-size: 7.5pt; font-weight: 700; padding: .5mm 2.5mm; border-radius: 99px; }
+  .card .body { padding: 3mm; display: flex; flex-direction: column; gap: 1mm; flex: 1; }
+  .card h3 { font-size: 11.5pt; font-weight: 800; }
+  .card .where { color: #c8102e; font-size: 8pt; font-weight: 700; }
+  .card ul { list-style: none; font-size: 8.5pt; line-height: 1.5; color: #333; }
+  .card li::before { content: "✓ "; color: #c8102e; font-weight: 800; }
+  .price { margin-top: auto; padding-top: 2mm; border-top: 1px solid #eee; }
+  .price small { font-size: 7.5pt; color: #777; display: block; }
+  .price b { font-family: "Noto Sans", "Noto Sans Lao"; font-size: 14pt; font-weight: 800; color: #1d1d1f; }
+  .price b em { font-style: normal; font-size: 9pt; font-family: "Noto Sans Lao"; font-weight: 600; }
+  .notes { font-size: 8pt; color: #666; line-height: 1.55; margin-bottom: 5mm; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; background: #1d0508; color: #fff; padding: 6mm 12mm; display: flex; align-items: center; justify-content: space-between; gap: 6mm; }
+  .foot h4 { font-size: 13pt; font-weight: 800; }
+  .foot p { font-size: 9pt; color: #f3c2ca; }
+  .foot .c { text-align: right; font-size: 10pt; line-height: 1.6; font-family: "Noto Sans", "Noto Sans Lao"; }
+  .foot .c b { color: #ffd84d; font-size: 13pt; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="kit">MEDIA KIT 2027</span>
+    <div class="logo"><b>Oh</b>News<span class="lao">ໂອນິວ</span></div>
+    <h1>ຂ່າວທີ່ສຳຄັນ ເລົ່າໃຫ້ສັ້ນ ເບິ່ງໃຫ້ເຂົ້າໃຈ</h1>
+    <p>ສື່ຂ່າວພາສາລາວ ໃນຮູບແບບອິນໂຟກຣາຟິກ ແລະ ວິດີໂອສັ້ນ 9:16 ສຳລັບຄົນລາວທີ່ຕິດຕາມຂ່າວຜ່ານມືຖື: ເສດຖະກິດ, ສັງຄົມ, ໄອທີ, ຄົມມະນາຄົມ, ຄວາມຮູ້ ແລະ ເລົ່າເລື່ອງ.</p>
+  </div>
+
+  <div class="wrap">
+    <h2>ເຮົາເຮັດຫຍັງແດ່</h2>
+    <div class="row">
+      <div class="fact"><b>5</b><span>ອິນໂຟກຣາຟິກຕໍ່ມື້<br>(1 ໂພສຕໍ່ໝວດ)</span></div>
+      <div class="fact"><b>1+</b><span>ວິດີໂອສັ້ນຕໍ່ມື້<br>ພ້ອມສຽງບັນຍາຍລາວ</span></div>
+      <div class="fact"><b>{{POSTS}}</b><span>ຂ່າວ ແລະ ບົດຄວາມ<br>ໃນເວັບໄຊແລ້ວ</span></div>
+      <div class="fact"><b>{{CLIPS}}</b><span>ຄລິບວິດີໂອສັ້ນ<br>ໃນເວັບໄຊແລ້ວ</span></div>
+    </div>
+
+    <h2>ຊ່ອງທາງ</h2>
+    <div class="chan">
+      <div><b>📘 Facebook Page</b>ໂພສ, ອິນໂຟກຣາຟິກ ແລະ Reels<br><small>facebook.com/1520745677789041</small></div>
+      <div><b>🎵 TikTok</b>ວິດີໂອສັ້ນທຸກມື້<br><small>tiktok.com/@ohnews_</small></div>
+      <div><b>🌐 ເວັບໄຊ OhNews</b>ຂ່າວເຕັມ, ຄລິບ ແລະ ສະຖິຕິຜູ້ເຂົ້າຊົມແບບ real time<br><small>onydml.github.io/ohnews</small></div>
+    </div>
+
+    <h2>ຮູບແບບໂຄສະນາ ແລະ ລາຄາເປີດໂຕ</h2>
+    <div class="pk">
+      <div class="card">
+        <div class="img" style="background-image:url(../img/daily/2027-01-01/economy.jpg)"><span class="badge">ຕົວຢ່າງ</span></div>
+        <div class="body">
+          <h3>ອິນໂຟກຣາຟິກ</h3><span class="where">Facebook · ເວັບໄຊ</span>
+          <ul><li>ອອກແບບພາບ 1 ຊຸດ</li><li>ຂຽນຂໍ້ຄວາມໂພສພາສາລາວ</li><li>ລົງເປັນຂ່າວໃນເວັບໄຊ</li></ul>
+          <div class="price"><small>ເລີ່ມຕົ້ນ</small><b>{{P1}} <em>ກີບ</em></b></div>
+        </div>
+      </div>
+      <div class="card hot">
+        <div class="img" style="background-image:url(../videos/laos-vs-world-ep02.jpg)"><span class="badge">ແນະນຳ</span></div>
+        <div class="body">
+          <h3>ວິດີໂອສັ້ນ 9:16</h3><span class="where">Facebook Reels · TikTok · ເວັບໄຊ</span>
+          <ul><li>ວິດີໂອ 30–60 ວິນາທີ</li><li>ສຽງບັນຍາຍລາວ + ຄຳບັນຍາຍ</li><li>ຂຶ້ນໃນລາຍການວິດີໂອສັ້ນຂອງເວັບ</li></ul>
+          <div class="price"><small>ເລີ່ມຕົ້ນ</small><b>{{P2}} <em>ກີບ</em></b></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img strip"><i style="background-image:url(../img/daily/2026-12-27/laos-vs-world-ep01-info.jpg)"></i><i style="background-image:url(../videos/laos-vs-world-ep03.jpg)"></i><i style="background-image:url(../img/daily/2026-12-30/laos-vs-world-ep03-info.jpg)"></i></div>
+        <div class="body">
+          <h3>ແພັກເກັດແຄມເປນ</h3><span class="where">ທຸກຊ່ອງທາງ</span>
+          <ul><li>ອິນໂຟກຣາຟິກ 2 + ວິດີໂອສັ້ນ 1</li><li>ວາງແຜນເນື້ອຫາ ແລະ ເວລາລົງ</li><li>ສະຫຼຸບຜົນຫຼັງແຄມເປນ</li></ul>
+          <div class="price"><small>ເລີ່ມຕົ້ນ</small><b>{{P3}} <em>ກີບ</em></b></div>
+        </div>
+      </div>
+    </div>
+    <p class="notes">• ລາຄາເປີດໂຕ ປີ 2027 · ບໍ່ລວມຄ່າ Boost ໂຄສະນາທີ່ຈ່າຍໃຫ້ Meta/TikTok ໂດຍກົງ · ແກ້ໄຂຮ່າງໄດ້ 2 ຄັ້ງ<br>• ທຸກໂພສທີ່ຮັບເງິນ ຕິດປ້າຍ “ເນື້ອຫາສະໜັບສະໜູນ” · ບໍ່ຮັບການພະນັນ, ການລົງທຶນສັນຍາກຳໄລເກີນຈິງ ຫຼື ສິນຄ້າອ້າງສັບພະຄຸນທີ່ພິສູດບໍ່ໄດ້<br>• ພາບຕົວຢ່າງແມ່ນງານຂ່າວຂອງ Oh News ເອງ ບໍ່ແມ່ນງານລູກຄ້າ</p>
+  </div>
+
+  <div class="foot">
+    <div><h4>ພ້ອມເລີ່ມແລ້ວບໍ?</h4><p>ບອກສິນຄ້າ, ເປົ້າໝາຍ ແລະ ຊ່ວງເວລາ ເຮົາສົ່ງແຜນ ແລະ ລາຄາໃຫ້</p></div>
+    <div class="c">📞 / 💬 WhatsApp<br><b>020 9762 6882</b><br>onydml.github.io/ohnews/advertise.html</div>
+  </div>
+</body>
+</html>
