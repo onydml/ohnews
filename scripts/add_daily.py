@@ -24,6 +24,9 @@ CATS = {"story": "story", "tech": "tech", "economy": "economy", "society": "soci
 
 def parse_v2(md, comments):
     """ຮູບແບບໃໝ່: ## N. ໝວດ: ຫົວຂໍ້ (poster-<key>.png | ohnews-<key>.png) + ### ຂໍ້ຄວາມໂພສ; ເນື້ອຫາເຕັມຈາກ comments.md"""
+    # ຮູບແບບ 2027-01-02: "## N. ຫົວຂໍ້ (ໝວດ)" + ແຖວ "ຮູບ: poster-<key>.png" → ແປງເປັນຮູບແບບເກົ່າ
+    md = re.sub(r"^(## \d+\. [^\n]*?)\s*\([^()\n]*\)\s*\n((?:[^\n#]*\n)*?)ຮູບ:\s*((?:ohnews|poster)-\w+\.png)[^\n]*\n",
+                lambda m: f"{m.group(1)} ({m.group(3)})\n{m.group(2)}", md, flags=re.M)
     heads = list(re.finditer(r"^## (\d+)\. .*?\(((?:ohnews|poster)-(\w+)\.png)\)\s*$", md, flags=re.M))
     cm = {}
     if comments:
