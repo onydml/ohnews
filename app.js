@@ -72,6 +72,7 @@ let NEWS = [
 
 // ວິດີໂອສັ້ນ (ໃຊ້ເມື່ອຍັງບໍ່ມີຂໍ້ມູນໃນຕາຕະລາງ videos ຂອງ Supabase)
 let REELS = [
+  { title: "ເຈົ້າກິນເຄັມເກີນບໍ? ມື້ລະ 5 ກຣາມ ກໍພໍ", src: "videos/2027-01-02-salt-5g.mp4", poster: "videos/2027-01-02-salt-5g.jpg", len: "0:51", cat: "knowledge" },
   { title: "ໂລກໃກ້ຕາເວັນທີ່ສຸດ ແຕ່ເປັນຫຍັງຍັງໜາວ?", src: "videos/2027-01-01-perihelion.mp4", poster: "videos/2027-01-01-perihelion.jpg", len: "0:41", cat: "knowledge" },
   { title: "ລາວ VS ໂລກ EP 4: ລາວ ທຽບ ນໍເວ", src: "videos/laos-vs-world-ep04.mp4", poster: "videos/laos-vs-world-ep04.jpg", len: "1:08", cat: "knowledge" },
   { title: "ເງິນເດືອນເຈົ້າ ຮອດ 3,4 ລ້ານແລ້ວບໍ?", src: "videos/2026-12-31-minimum-wage.mp4", poster: "videos/2026-12-31-minimum-wage.jpg", len: "0:47", cat: "economy" },
